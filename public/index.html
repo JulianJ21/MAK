@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makro-Lernkompass · FAU · Klausurvorbereitung</title>
+<meta name="description" content="FAU Makroökonomie · Klausurvorbereitung Schnabel/Merkl">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#185fa5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lernkompass">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+<style>
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --ink:#1a1a18; --ink2:#63625d; --line:#e4e2db;
+  --acc:#185fa5; --acc2:#2b7fd0; --accbg:#e8f1fb; --good:#0f6e56; --goodbg:#e2f5ee;
+  --bad:#b23636; --badbg:#fcecec; --warn:#8a530c; --warnbg:#faeddb; --gold:#b8860b;
+  --shadow:0 1px 3px rgba(20,20,18,.06),0 6px 22px rgba(20,20,18,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.62;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}
+
+/* ---------- Header ---------- */
+header{padding:calc(24px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 6px calc(20px + env(safe-area-inset-left));max-width:1080px;margin:0 auto}
+header h1{font-size:27px;font-weight:680;margin:0 0 3px;letter-spacing:-.01em}
+header p{color:var(--ink2);margin:0;font-size:13.5px}
+.gp{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.gpbar{flex:1;min-width:180px;height:11px;background:#eceae3;border-radius:8px;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+.gpbar>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--good));border-radius:8px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.gptxt{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gptxt b{color:var(--ink);font-size:14px}
+.btn-reset{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:4px 11px;font-size:11.5px;color:var(--ink2);cursor:pointer;font-family:inherit}
+.btn-reset:hover{border-color:var(--bad);color:var(--bad)}
+
+/* ---------- Nav ---------- */
+nav{position:sticky;top:0;background:rgba(246,245,242,.94);backdrop-filter:blur(8px);z-index:30;padding:calc(9px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 9px calc(20px + env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.navin{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px}
+nav button{border:1px solid var(--line);background:var(--card);border-radius:17px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--ink);font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+nav button:hover{border-color:var(--acc);color:var(--acc)}
+nav button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+nav button .dot{width:7px;height:7px;border-radius:50%;background:#d9d7cf;flex:none}
+nav button .dot.part{background:var(--warn)}
+nav button .dot.full{background:var(--good)}
+nav button.on .dot{background:rgba(255,255,255,.5)}
+nav button.on .dot.full{background:#bff0dd}
+
+/* ---------- Main / sections ---------- */
+main{max-width:1080px;margin:0 auto;padding:22px calc(20px + env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+section.topic{display:none}
+section.topic.active{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:23px;font-weight:680;margin:6px 0 4px;letter-spacing:-.01em}
+h3{font-size:17.5px;font-weight:660;margin:30px 0 10px;border-bottom:2px solid var(--line);padding-bottom:6px}
+h4{font-size:15px;font-weight:660;margin:18px 0 7px;color:var(--acc)}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 6px}
+.tag{display:inline-block;font-size:11.5px;font-weight:650;padding:3px 11px;border-radius:13px;margin:2px 6px 12px 0;letter-spacing:.02em}
+.tag.hot{background:var(--badbg);color:var(--bad)} .tag.warm{background:var(--warnbg);color:var(--warn)} .tag.cool{background:var(--accbg);color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px 21px;margin:14px 0;box-shadow:var(--shadow)}
+.formel{background:var(--accbg);border-radius:10px;padding:11px 16px;margin:11px 0;font-family:"Iowan Old Style",Georgia,'Times New Roman',serif;font-size:16px;overflow-x:auto;line-height:1.9}
+.trap{background:var(--warnbg);border-left:4px solid var(--warn);border-radius:0 9px 9px 0;padding:11px 15px;margin:11px 0;font-size:14px}
+.trap b:first-child{color:var(--warn)}
+.merk{background:var(--goodbg);border-left:4px solid var(--good);border-radius:0 9px 9px 0;padding:11px 15px;margin:11px 0;font-size:14px}
+.merk b:first-child{color:var(--good)}
+sup,sub{font-size:.72em}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+th{text-align:left;font-weight:650;border-bottom:2px solid var(--line);padding:7px 10px 7px 0;color:var(--ink2);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{padding-left:20px;margin:7px 0}li{margin:4px 0}
+.steps{counter-reset:st;margin:10px 0}
+.step{display:flex;gap:12px;margin:9px 0}
+.step .n{counter-increment:st;flex:none;width:25px;height:25px;border-radius:50%;background:var(--acc);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.step .n::before{content:counter(st)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+
+/* ---------- Overview / learning map ---------- */
+.hero{background:linear-gradient(160deg,#fff,#f2f6fb);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:4px 0 18px;box-shadow:var(--shadow)}
+.map{width:100%;height:auto;display:block;margin:4px 0}
+.mapnode{cursor:pointer}
+.mapnode rect{transition:.18s}
+.mapnode:hover rect{filter:brightness(.97)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+.dcard:hover{border-color:var(--acc);transform:translateY(-2px)}
+.dcard .dh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dcard .dt{font-size:13.5px;font-weight:640;line-height:1.3}
+.dcard .dm{font-size:11.5px;color:var(--ink2);margin-top:3px}
+.ring{flex:none}
+
+/* ---------- Interactive diagram ---------- */
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:16px 0;box-shadow:var(--shadow)}
+.diagram h4{margin-top:0}
+.diagram svg{width:100%;height:auto;display:block;background:#fcfbf9;border-radius:8px;border:1px solid var(--line)}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;align-items:center}
+.ctrls button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.15s}
+.ctrls button:hover{border-color:var(--acc);color:var(--acc)}
+.ctrls button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ctrls label{font-size:12.5px;color:var(--ink2);display:inline-flex;align-items:center;gap:7px}
+.ctrls input[type=range]{accent-color:var(--acc);vertical-align:middle}
+.readout{font-size:13px;background:var(--accbg);border-radius:8px;padding:8px 12px;margin-top:10px;font-variant-numeric:tabular-nums;line-height:1.7}
+.readout b{color:var(--acc)}
+.dline{transition:all .5s cubic-bezier(.4,0,.2,1)}
+.dpt{transition:all .5s cubic-bezier(.4,0,.2,1)}
+
+/* ---------- Quiz ---------- */
+.quizhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:22px 0 4px}
+.quizhead .qscore{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:13px 0;box-shadow:var(--shadow)}
+.quiz .qn{font-size:11.5px;color:var(--acc);font-weight:660;letter-spacing:.03em}
+.quiz .ctx{font-size:13px;background:#faf9f6;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:7px 0}
+.quiz .ctx table{margin:4px 0;font-size:12.5px}
+.quiz .q{font-weight:620;margin:8px 0 12px;line-height:1.5}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 14px;font-size:14.5px;cursor:pointer;font-family:inherit;color:var(--ink);line-height:1.45;display:flex;gap:9px;align-items:flex-start;transition:.12s}
+.opts button:hover:not(:disabled){border-color:var(--acc)}
+.opts button:disabled{cursor:default}
+.opts button .L{flex:none;font-weight:700;color:var(--ink2)}
+.opts button.right{background:var(--goodbg);border-color:var(--good);color:var(--good)}
+.opts button.right .L{color:var(--good)}
+.opts button.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opts button.wrong .L{color:var(--bad)}
+.exp{margin-top:11px;font-size:13.5px;background:var(--goodbg);border-left:4px solid var(--good);border-radius:0 8px 8px 0;padding:10px 14px;line-height:1.55;display:none}
+.exp.show{display:block;animation:fade .2s ease}
+.exp .lbl{font-weight:700;color:var(--good);margin-right:5px}
+
+/* ---------- Exam sim ---------- */
+.examhead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;box-shadow:var(--shadow)}
+.big-btn{border:none;background:var(--acc);color:#fff;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:640;cursor:pointer;font-family:inherit;transition:.15s}
+.big-btn:hover{background:var(--acc2)}
+.exam-prog{position:sticky;top:calc(52px + env(safe-area-inset-top));background:rgba(246,245,242,.95);backdrop-filter:blur(6px);z-index:15;padding:9px 0;font-size:13px;color:var(--ink2);border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.exam-prog .bar{flex:1;min-width:120px;height:8px;background:#eceae3;border-radius:6px;overflow:hidden}
+.exam-prog .bar>span{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.result{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center;box-shadow:var(--shadow)}
+.result .grade{font-size:46px;font-weight:720;margin:6px 0;letter-spacing:-.02em}
+.result .sc{font-size:15px;color:var(--ink2)}
+
+.footer{text-align:center;color:var(--ink2);font-size:12px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
+.jump{display:inline-block;margin:2px 6px 2px 0;font-size:12.5px;padding:4px 11px;border-radius:14px;background:var(--accbg);color:var(--acc);cursor:pointer}
+.jump:hover{background:#d8e8fa}
+.kbd{font-family:ui-monospace,Menlo,monospace;background:#eee;border:1px solid #ddd;border-radius:4px;padding:0 5px;font-size:12px}
+.emph{color:var(--acc);font-weight:640}
+.badge-hot{color:var(--bad);font-weight:700;font-size:11px}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Makro-Lernkompass</h1>
+  <p>FAU Erlangen-Nürnberg · Schnabel/Merkl · SoSe 2026 · aufgebaut auf Vorlesung Kap. 1–10, Übung/Tutorium, offiziellem MC-Fragenkatalog &amp; Altklausuren 2007–2025</p>
+  <div class="gp">
+    <div class="gpbar"><span id="gpfill"></span></div>
+    <div class="gptxt"><b id="gppct">0%</b> gemeistert · <span id="gpnum">0 / 0</span> Fragen richtig</div>
+    <button class="btn-reset" id="btn-reset">Fortschritt zurücksetzen</button>
+  </div>
+</header>
+
+<nav><div class="navin" id="navin"></div></nav>
+
+<main>
+<!-- ============ INTRO ============ -->
+<section class="topic" id="sec-intro">
+  <div class="hero">
+    <h3 style="border:none;margin:0 0 4px;padding:0">Überblick: die logische Landkarte der Makroökonomie</h3>
+    <p class="sub" style="margin-bottom:10px">Vier Blöcke, von den Grundlagen zur Politik. Klick ein Feld an, um direkt ins Thema zu springen. Der Ring zeigt deinen Fortschritt.</p>
+    <div id="mapwrap"></div>
+    <div class="legend">
+      <span><i style="background:#e4e2db"></i> noch offen</span>
+      <span><i style="background:#8a530c"></i> begonnen</span>
+      <span><i style="background:#0f6e56"></i> gemeistert</span>
+      <span>· Klick = Thema öffnen</span>
+    </div>
+  </div>
+  <h3>Deine Themen im Detail</h3>
+  <div class="dash" id="dash"></div>
+
+  <h2>So funktioniert die Klausur — und dieser Lernkompass</h2>
+  <p class="sub">3 Minuten hier investieren, dann gezielt lernen. Oben die Karte: klick ein Thema an.</p>
+
+  <div class="card">
+    <h4>Klausurformat · 90 Minuten (Schnabel / Merkl)</h4>
+    <table>
+      <tr><th>Teil</th><th>Inhalt</th><th>Gewicht</th><th>Zeit</th></tr>
+      <tr><td><b>Aufgabe 1</b> (Pflicht)</td><td>20 Multiple-Choice-Fragen, je genau <b>eine</b> richtige Antwort (a–e)</td><td class="num">2/3</td><td class="num">~60 min</td></tr>
+      <tr><td><b>Aufgabe 2</b> (Wahl)</td><td>1 von 2 offenen Textaufgaben (Rechnung + Grafik + Erklärung)</td><td class="num">1/3</td><td class="num">~30 min</td></tr>
+    </table>
+    <div class="merk"><b>Gesamtnote</b> = 2/3 MC-Note + 1/3 Textaufgabe. Kein Punktabzug für falsche MC-Antworten — im Zweifel <b>immer raten</b>, nie leer lassen. Hilfsmittel: Taschenrechner.</div>
+  </div>
+
+  <div class="card">
+    <h4>Warum dieser Kompass reicht</h4>
+    <p style="font-size:14.5px">Die MC-Fragen der echten Klausuren sind Varianten aus dem offiziellen <b>Fragenkatalog</b> — gleiche Fragetypen, oft fast identischer Wortlaut, nur andere Zahlen. Wer die ~15 Rechenrezepte und die Aussage-Fallen beherrscht, löst jede Variante. Aufgabe 2 hat seit Jahren dieselben <b>6 Typen</b> mit identischem Aufbau.</p>
+  </div>
+
+  <div class="card">
+    <h4>Die immer wiederkehrende Klausurstruktur (aus Analyse der Altklausuren 2007–2025)</h4>
+    <table>
+      <tr><th>Häufigkeit</th><th>Thema</th></tr>
+      <tr><td class="num">2×</td><td>VGR-Rechenfragen zu einem Zahlenblock (BIP, BNE, ANE…) — sicherste Punkte</td></tr>
+      <tr><td class="num">1×</td><td>Preisindizes (VPI vs. BIP-Deflator, Laspeyres vs. Paasche)</td></tr>
+      <tr><td class="num">1–2×</td><td>Produktionsfunktion / Arbeitsmarkt (Cobb-Douglas, Mindestlohn, Arten der AL)</td></tr>
+      <tr><td class="num">2–3×</td><td>Geld & Inflation (Multiplikator, Offenmarkt, Fisher, Geldmarkt-Zins)</td></tr>
+      <tr><td class="num">2–3×</td><td>Kleine offene VW (Politik-Schocks im S−I/NX-Diagramm, Wechselkurs, KKP)</td></tr>
+      <tr><td class="num">2–3×</td><td>Solow (steady state, Goldene Regel, Wachstumsraten)</td></tr>
+      <tr><td class="num">2–3×</td><td>Keynes-Kreuz & IS/LM (Multiplikatoren, Verschiebungen, die zwei Fallen)</td></tr>
+      <tr><td class="num">1–2×</td><td>AS/AD (kurze vs. lange Frist)</td></tr>
+      <tr><td class="num">1–2×</td><td>Phillips-Kurve (Rechnung + Aussagen)</td></tr>
+      <tr><td class="num">1–2×</td><td>Stabilisierungspolitik / Grundlagen (Lags, Stabilisatoren, endogen/exogen)</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h4>So lernst du damit</h4>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div>Pro Thema zuerst die <b>Zusammenfassung</b> lesen — genau das, was für die MC-Fragen gebraucht wird, inkl. der typischen Fallen.</div></div>
+      <div class="step"><div class="n"></div><div>Mit den <b>interaktiven Grafiken</b> spielen (Schieber & Schock-Buttons) — so sitzt die Verschiebungslogik.</div></div>
+      <div class="step"><div class="n"></div><div>Die <b>Quizfragen</b> darunter lösen. Sofort Feedback + Rechenweg. Dein Fortschritt erscheint oben in der Karte und der Navigation.</div></div>
+      <div class="step"><div class="n"></div><div>Am Ende die <b>Prüfungssimulation</b>: 20 zufällige Fragen quer durch alle Themen, themengewichtet wie echt.</div></div>
+      <div class="step"><div class="n"></div><div>Für Aufgabe 2: Abschnitt <b>12 · Offene Aufgaben</b> — die 6 Typen mit Rezepten, Definitionsbank und durchgerechneten Musterlösungen.</div></div>
+    </div>
+    <div class="trap"><b>Hinweis zu den Lösungen:</b> Der offizielle Katalog enthält keine Musterlösungen. Alle Antworten hier wurden durchgerechnet bzw. aus den Vorlesungsfolien hergeleitet; bei jeder Frage steht der Rechenweg.</div>
+  </div>
+</section>
+
+<!-- ============ 1 · VGR ============ -->
+<section class="topic" id="sec-vgr">
+  <h2>1 · VGR: BIP, BNE &amp; die drei Seiten</h2>
+  <div class="sub">Kapitel 2 · Der sicherste Punktelieferant.</div>
+  <span class="tag hot">~2 Rechenfragen pro Klausur</span>
+
+  <div class="card">
+    <h4>Das eine Schema, das alles löst</h4>
+    <div class="two">
+      <div class="formel"><b>Entstehung</b><br>&nbsp;&nbsp;Produktionswert (PW)<br>− Vorleistungen (VL)<br><b>= Bruttowertschöpfung (BWS)</b><br>+ Gütersteuern − Gütersubventionen<br><b>= BIP</b></div>
+      <div class="formel"><b>Verwendung</b><br>&nbsp;&nbsp;Privater Konsum C<br>+ Staatskonsum G<br>+ Bruttoinvestitionen I<br>+ Exporte − Importe (NX)<br><b>= BIP</b></div>
+    </div>
+    <div class="formel"><b>Verteilung / Einkommen (von BIP nach unten):</b><br>
+      BIP + Saldo Primäreinkommen mit übriger Welt = <b>BNE</b><br>
+      BNE − Abschreibungen = <b>NNE</b><br>
+      NNE − Produktions-&amp; Importabgaben + Subventionen = <b>Volkseinkommen (VE)</b><br>
+      VE = Arbeitnehmerentgelt (ANE) + Unternehmens-&amp; Vermögenseinkommen (U&amp;V)</div>
+    <div class="formel"><b>Lohnquote</b> = ANE / VE &nbsp;⇒&nbsp; U&amp;V = (1 − Lohnquote) · VE</div>
+  </div>
+
+  <div class="card">
+    <h4>Rechenrezept für den Zahlenblock (immer gleich!)</h4>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div>Angaben ins Schema einsortieren. Der Block enthält <b>immer mehr</b> Angaben als nötig (Ablenker) und lässt genau die gesuchte Größe aus.</div></div>
+      <div class="step"><div class="n"></div><div>Leiter rauf/runter: PW−VL=BWS; BWS+GüSt−GüSub=BIP; BIP+Saldo=BNE; BNE−Abschr.=NNE; NNE−Abgaben+Subv.=VE. Jede Zeile ist umstellbar (z.B. Abschr. = BNE−NNE).</div></div>
+      <div class="step"><div class="n"></div><div>Verwendungsfragen (EX/IM/C/I/G): BIP = C+I+G+EX−IM, nach Gesuchtem umstellen.</div></div>
+      <div class="step"><div class="n"></div><div>Verteilungsfragen: erst VE bestimmen, dann Lohnquote. ANE = LQ·VE, U&amp;V = (1−LQ)·VE. Ist ANE gegeben: VE = ANE/LQ.</div></div>
+    </div>
+  </div>
+
+  <div class="trap"><b>Klausur-Fallen:</b>
+    <ul>
+      <li>Die <b>Lohnquote bezieht sich auf das Volkseinkommen</b>, nicht auf BIP/BNE! LQ·BIP landet exakt auf einer Falschantwort.</li>
+      <li>Der <b>Saldo der Primäreinkommen kann negativ</b> sein — Vorzeichen mitnehmen: BNE = BIP + Saldo.</li>
+      <li>Gütersteuern/-subv. (zwischen BWS und BIP) ≠ Produktions-&amp; Importabgaben/Subv. (zwischen NNE und VE).</li>
+      <li><b>BIP = Inlandskonzept</b> (wo produziert wird); <b>BNE = Inländerkonzept</b> (wer verdient).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>BIP als Wohlstandsmaß (Wissensfragen)</h4>
+    <ul>
+      <li>BIP ist ein <b>unvollkommenes</b> Wohlfahrtsmaß: Hausarbeit und Schattenwirtschaft (~10 %) fehlen; Umweltschäden zählen positiv.</li>
+      <li><b>Gebrauchtwaren</b> zählen nicht (keine laufende Produktion); <b>Lagerinvestitionen</b> zählen.</li>
+      <li>Exporte sind nicht „gut“, Importe nicht „schlecht“ — ein LB-Defizit beweist keine Standortschwäche.</li>
+      <li><b>Reales BIP</b> = konstante Preise (Menge); <b>nominales BIP</b> = laufende Preise. Nominal = real × Deflator.</li>
+    </ul>
+  </div>
+
+  <div class="quiz-slot" data-topic="vgr"></div>
+</section>
+
+<!-- ============ 2 · PREISINDIZES ============ -->
+<section class="topic" id="sec-preis">
+  <h2>2 · Preisindizes: VPI vs. BIP-Deflator</h2>
+  <div class="sub">Kapitel 2 · Fast alle Fragen sind „Welche Aussage ist falsch?“ — die Tabelle ist die Antwortmaschine.</div>
+  <span class="tag warm">1–2 Fragen pro Klausur</span>
+
+  <div class="card">
+    <table>
+      <tr><th></th><th>Verbraucherpreisindex (VPI)</th><th>BIP-Deflator</th></tr>
+      <tr><td><b>Erfasst</b></td><td>alle von Haushalten gekauften Güter — <b>auch Importe</b></td><td>alle <b>im Inland erzeugten</b> Güter (auch Investitions- &amp; Staatskäufe), <b>keine Importe</b></td></tr>
+      <tr><td><b>Indextyp</b></td><td><b>Laspeyres</b></td><td><b>Paasche</b></td></tr>
+      <tr><td><b>Warenkorb</b></td><td><b>fest</b> (Basisjahr-Mengen)</td><td><b>flexibel</b> (Berichtsjahr-Mengen)</td></tr>
+      <tr><td><b>Verzerrung</b></td><td><b>überschätzt</b> die Teuerung</td><td><b>unterschätzt</b> die Teuerung</td></tr>
+      <tr><td><b>Berechnung</b></td><td>Warenkorbpreis heute / Basisjahr</td><td>nominales BIP / reales BIP</td></tr>
+    </table>
+    <div class="merk"><b>Merksatz:</b> <b>La</b>speyres = a<b>L</b>ter, fester Warenkorb → überschätzt. <b>Pa</b>asche = <b>P</b>räsens, aktuelle Mengen → unterschätzt. VPI = Laspeyres, Deflator = Paasche. Jede Frage, die das vertauscht, ist die gesuchte <b>falsche</b> Aussage.</div>
+    <div class="formel">BIP-Deflator = nominales BIP / reales BIP &nbsp;·&nbsp; reales BIP = nominales BIP / (Deflator/100)</div>
+  </div>
+
+  <div class="card">
+    <h4>Warum überzeichnet der VPI die Inflation? (3 Gründe)</h4>
+    <ul>
+      <li><b>Substitutionsverzerrung</b>: feste Gewichte ignorieren Ausweichen auf billigere Güter.</li>
+      <li><b>Neue Güter</b>: größere Produktpalette erhöht Kaufkraft, senkt den Index aber nicht.</li>
+      <li><b>Qualitätsverbesserungen</b>: Preisanstieg spiegelt teils bessere Qualität.</li>
+    </ul>
+    <p style="font-size:13.5px;color:var(--ink2)">Bundesbank-Schätzung: Überzeichnung ~¾ %-Punkt/Jahr. Auch ein Grund, warum die EZB ~2 % statt 0 % anstrebt.</p>
+  </div>
+
+  <div class="card">
+    <h4>Rechenrezept: reales Wachstum aus nominalem BIP + Deflator</h4>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div>Reales BIP je Jahr: BIP<sub>real</sub> = BIP<sub>nom</sub> / (Deflator/100).</div></div>
+      <div class="step"><div class="n"></div><div>Gesamtwachstum = BIP<sub>real,neu</sub>/BIP<sub>real,alt</sub> − 1; für „durchschnittlich p.a.“ durch die Jahre teilen.</div></div>
+    </div>
+    <div class="merk"><b>Bsp. (SS 2025):</b> nominal 3.170 → 3.990, Deflator 100 → 114 in 5 Jahren. Real: 3.990/1,14 = 3.500; 3.500/3.170 ≈ +10,4 % in 5 J. ≈ <b>2 % p.a.</b></div>
+  </div>
+
+  <div class="quiz-slot" data-topic="preis"></div>
+</section>
+
+<!-- ============ 3 · ARBEITSMARKT ============ -->
+<section class="topic" id="sec-arbeit">
+  <h2>3 · Produktionsfunktion &amp; Arbeitsmarkt</h2>
+  <div class="sub">Kapitel 3 + 7 · Cobb-Douglas + Mindestlohn-Rechnung + die vier Arten der Arbeitslosigkeit.</div>
+  <span class="tag warm">1–2 Fragen pro Klausur</span>
+
+  <div class="card">
+    <h4>Cobb-Douglas: Y = K<sup>α</sup>L<sup>β</sup></h4>
+    <ul>
+      <li><b>Skalenerträge</b>: α+β = 1 → konstant; &gt; 1 → zunehmend; &lt; 1 → abnehmend.</li>
+      <li><b>Grenzprodukte</b> (0&lt;α,β&lt;1): positiv &amp; abnehmend. MPL = β·K<sup>α</sup>L<sup>β−1</sup>, MPK = α·K<sup>α−1</sup>L<sup>β</sup>.</li>
+      <li>Für Y = K<sup>0,5</sup>L<sup>0,5</sup>: MPL = 0,5·(K/L)<sup>0,5</sup>, MPK = 0,5·(L/K)<sup>0,5</sup>.</li>
+      <li><b>Vollkommene Konkurrenz</b>: Reallohn w = MPL, Realzins = MPK. Die <b>Lohnquote = Arbeitsexponent β</b> (bei K<sup>0,5</sup>L<sup>0,5</sup> also 0,5 — unabhängig von K und L!).</li>
+      <li>K sinkt ⇒ MPL sinkt ⇒ Arbeitsnachfrage nach links ⇒ bei fixem Angebot sinkt der Reallohn.</li>
+    </ul>
+  </div>
+
+  <div class="diagram" data-diag="arbeit"></div>
+
+  <div class="card">
+    <h4>Rechenrezept: Mindestlohn &amp; Arbeitslosigkeit</h4>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div>Gleichgewichtslohn w* = MPL beim vollen Angebot L̄. (Bsp.: K = L̄ = 10.000 ⇒ w* = 0,5.)</div></div>
+      <div class="step"><div class="n"></div><div>w<sub>min</sub> ≤ w* ⇒ wirkungslos. w<sub>min</sub> &gt; w* ⇒ Beschäftigung aus der Arbeitsnachfrage: w<sub>min</sub> = 0,5·(K/L)<sup>0,5</sup> nach L: <b>L = K·(0,5/w<sub>min</sub>)²</b>.</div></div>
+      <div class="step"><div class="n"></div><div>Arbeitslosigkeit = L̄ − L. (Bsp.: w<sub>min</sub> = 1 ⇒ L = 10.000·0,25 = 2.500 ⇒ 7.500 arbeitslos.)</div></div>
+    </div>
+    <div class="trap"><b>Falle:</b> Das <b>Arbeitsangebot sinkt</b> durch den Mindestlohn <b>nicht</b> — nur die Beschäftigung. Je elastischer (flacher) die Arbeitsnachfrage, desto mehr AL erzeugt ein Mindestlohn.</div>
+  </div>
+
+  <div class="card">
+    <h4>Die vier Arten der Arbeitslosigkeit</h4>
+    <table>
+      <tr><th>Art</th><th>Ursache</th><th>Beispiel</th></tr>
+      <tr><td><b>friktionell</b></td><td>Suchdauer zwischen zwei Jobs</td><td>Jobwechsel, Berufseinstieg</td></tr>
+      <tr><td><b>saisonal</b></td><td>jahreszeitliche Schwankungen</td><td>Bau im Winter</td></tr>
+      <tr><td><b>konjunkturell</b></td><td>Rückgang der gesamtwirtschaftl. Nachfrage</td><td>Rezession</td></tr>
+      <tr><td><b>strukturell</b></td><td>Reallohn dauerhaft über GG (Mindestlohn, Gewerkschaften, Effizienzlöhne) oder Mismatch</td><td>Mindestlohn über w*</td></tr>
+    </table>
+    <div class="trap"><b>Fallen:</b> Mindestlohn erzeugt <b>strukturelle</b> (nicht friktionelle) AL. „AL infolge Reallohnstarrheit = friktionell“ ist falsch. „Zu niedrige Zinsen“ sind keine Ursache von AL.</div>
+  </div>
+
+  <div class="card">
+    <h4>Arbeitsmarktstatistik (Kap. 2)</h4>
+    <ul>
+      <li>Erwerbspersonen = Erwerbstätige + Erwerbslose; <b>ALQ = Arbeitslose / Erwerbspersonen</b>.</li>
+      <li>Die ALQ ist der beste Konjunkturindikator unter den Quoten (schwankt <b>antizyklisch</b>).</li>
+      <li><b>Okunsches Gesetz</b>: negativer Zusammenhang zwischen ΔALQ und BIP-Wachstum.</li>
+    </ul>
+  </div>
+
+  <div class="quiz-slot" data-topic="arbeit"></div>
+</section>
+
+<!-- ============ 4 · GELD ============ -->
+<section class="topic" id="sec-geld">
+  <h2>4 · Geld, Geldschöpfung &amp; Geldpolitik</h2>
+  <div class="sub">Kapitel 4 · Der Geldangebotsmultiplikator ist das Herzstück.</div>
+  <span class="tag hot">2–3 Fragen pro Klausur</span>
+
+  <div class="card">
+    <h4>Geldangebot &amp; Multiplikator</h4>
+    <div class="formel">M = C + D (Geldmenge) &nbsp;·&nbsp; B = C + R (monetäre Basis) &nbsp;·&nbsp; <b>M = m·B</b> &nbsp;mit&nbsp; <b>m = (cr + 1)/(cr + rr)</b></div>
+    <p style="font-size:13.5px">cr = Bargeld-Einlage-Verhältnis (C/D), rr = Reserve-Einlage-Verhältnis (R/D). Da rr &lt; 1, ist m &gt; 1.</p>
+  </div>
+
+  <div class="diagram" data-diag="geld"></div>
+
+  <div class="card">
+    <table>
+      <tr><th>Ereignis</th><th>Wirkung</th></tr>
+      <tr><td>rr steigt (Mindestreserve ↑, Banken horten)</td><td>m sinkt ⇒ M sinkt (bei gegebener Basis)</td></tr>
+      <tr><td>cr steigt (mehr Bargeldhaltung)</td><td>m sinkt ⇒ M sinkt</td></tr>
+      <tr><td>cr sinkt (z.B. Kartenzahlung)</td><td>m steigt ⇒ M steigt</td></tr>
+      <tr><td>Zentralbank <b>kauft</b> Wertpapiere (Offenmarkt)</td><td>B steigt ⇒ M steigt (m <b>unverändert</b>!)</td></tr>
+      <tr><td>Zentralbank <b>verkauft</b> Wertpapiere</td><td>B sinkt ⇒ M sinkt</td></tr>
+      <tr><td>Mindestreservesatz gesenkt</td><td>rr sinkt ⇒ m steigt ⇒ M steigt — B <b>unverändert</b>!</td></tr>
+    </table>
+    <div class="trap"><b>Kern-Fallen:</b> <b>Offenmarkt</b> ändert die Basis B, nicht m. <b>Mindestreserve</b> ändert m, nicht B. Finanzkrise: Banken horten ⇒ rr↑ ⇒ m sinkt, gleichzeitig wächst B ⇒ M wächst kaum. Bargeld ist in M1, M2, M3 enthalten. <b>Seigniorage</b> = Staatseinnahme aus Gelddrucken (Inflationssteuer).</div>
+  </div>
+
+  <div class="card">
+    <h4>Rechenrezept: Multiplikator &amp; Geldmarkt-Zins</h4>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div>m = (cr+1)/(cr+rr). Bsp.: cr = 0,45, rr = 0,01 ⇒ m = 1,45/0,46 ≈ 3,15.</div></div>
+      <div class="step"><div class="n"></div><div>M = m·B. Reales Geldangebot: M/P.</div></div>
+      <div class="step"><div class="n"></div><div>Geldmarkt-GG: <b>M/P = L(Y, i)</b> nach i auflösen. Bsp.: M/P = 625, L = 0,1Y − 400i, Y = 6.500 ⇒ 625 = 650 − 400i ⇒ <b>i = 6,25 %</b>.</div></div>
+    </div>
+  </div>
+
+  <div class="merk"><b>Liquiditätspräferenz (kurze Frist):</b> Der Zins gleicht Geldangebot und -nachfrage aus. M↓ ⇒ i↑; M↑ ⇒ i↓. Preisniveau kurzfristig fix — Geldmengenänderung ändert den Nominalzins, nicht sofort die Preise.</div>
+
+  <div class="quiz-slot" data-topic="geld"></div>
+</section>
+
+<!-- ============ 5 · INFLATION ============ -->
+<section class="topic" id="sec-inflation">
+  <h2>5 · Inflation, Quantitätstheorie &amp; Fisher</h2>
+  <div class="sub">Kapitel 4 · Zwei kleine Formeln, viele Punkte.</div>
+  <span class="tag hot">2–3 Fragen pro Klausur</span>
+
+  <div class="card">
+    <h4>Quantitätstheorie (lange Frist)</h4>
+    <div class="formel"><b>M·V = P·Y</b> &nbsp;⇒ in Wachstumsraten:&nbsp; <b>π = ΔM/M − ΔY/Y</b> (bei konstantem V)</div>
+    <ul>
+      <li>Wächst M dauerhaft um 1 % (V, Y konstant): Preisniveau steigt jedes Jahr um 1 % ⇒ Inflationsrate ist dauerhaft 1 % (sie „steigt“ nicht jedes Jahr weiter!).</li>
+      <li><b>Klassische Dichotomie / Neutralität</b>: langfristig beeinflusst Geld nur nominale Größen (P), nicht reale (Y, Beschäftigung). Im AS/AD: M↑ ⇒ langfristig nur P↑.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>Fisher-Gleichung &amp; Realzins</h4>
+    <div class="formel"><b>i = r + π<sup>e</sup></b> &nbsp;·&nbsp; ex-ante-Realzins: r = i − π<sup>e</sup> &nbsp;·&nbsp; ex-post-Realzins: r = i − π<sub>tatsächlich</sub></div>
+    <div class="merk"><b>Standard:</b> i = 5 %, π<sup>e</sup> = 2 %, π = 3 % ⇒ ex ante 3 %, ex post 2 %. Ist π &gt; π<sup>e</sup>, fällt der realisierte Realzins niedriger aus als erwartet ⇒ <b>Schuldner gewinnen, Gläubiger verlieren</b>.</div>
+  </div>
+
+  <div class="card">
+    <h4>Kosten von Inflation und Deflation</h4>
+    <table>
+      <tr><th>Erwartete Inflation</th><th>Zusätzlich bei unerwarteter</th></tr>
+      <tr><td>Schuhsohlenkosten, Speisekartenkosten (menu costs), Steuerverzerrungen, verzerrte Recheneinheit</td><td>willkürliche Umverteilung Gläubiger → Schuldner, höhere Unsicherheit</td></tr>
+    </table>
+    <ul>
+      <li><b>Deflationsprobleme</b>: Nominalzins nicht unter 0 (Geldpolitik gelähmt), Widerstand gegen Nominallohnsenkung, Umverteilung zu Gläubigern, Kaufzurückhaltung/Horten (Abwärtsspirale). <b>Kein</b> Deflationsproblem: „das Arbeitsangebot geht zurück“.</li>
+      <li><b>Warum EZB ~2 % statt 0 %?</b> Messfehler überzeichnen (bei 0 % real Deflation), Inflationsunterschiede im Euroraum, Sicherheitsabstand zur Nullzinsgrenze, nominale Lohnstarrheit.</li>
+      <li>Vorrangiges EZB-Ziel: <b>Preisniveaustabilität</b>. Gemäßigte Inflation kann kurzfristig ankurbeln.</li>
+    </ul>
+  </div>
+
+  <div class="quiz-slot" data-topic="inflation"></div>
+</section>
+
+<!-- ============ 6 · OFFENE VW ============ -->
+<section class="topic" id="sec-offen">
+  <h2>6 · Die kleine offene Volkswirtschaft</h2>
+  <div class="sub">Kapitel 5 · Ein Diagramm beantwortet fast jede Frage mechanisch.</div>
+  <span class="tag hot">2–3 Fragen pro Klausur</span>
+
+  <div class="card">
+    <div class="formel"><b>NX = S − I(r*)</b> &nbsp;·&nbsp; S = Ȳ − C(Ȳ−T) − G &nbsp;·&nbsp; r* = Weltzins (<b>exogen!</b>)</div>
+    <ul>
+      <li>Y-Achse: realer Wechselkurs ε. <b>Senkrechte S−I-Linie</b> (hängt nicht von ε ab) + <b>fallende NX(ε)</b>-Kurve. Schnittpunkt bestimmt ε.</li>
+      <li>Der Zins gleicht hier <b>nicht</b> S und I aus (das tut er nur in der geschlossenen VW) — der reale Wechselkurs gleicht NX an S−I an.</li>
+      <li>Nettoauslandsinvestitionen = S − I = NX = Leistungsbilanzsaldo. Überschuss ⇒ Land wird Gläubiger.</li>
+      <li><b>Kein crowding out</b>: I hängt nur von r* ab. Steuersenkung senkt S, lässt I unverändert.</li>
+    </ul>
+  </div>
+
+  <div class="diagram" data-diag="offen"></div>
+
+  <div class="card">
+    <h4>Die Schock-Tabelle (auswendig = 2 Fragen sicher)</h4>
+    <table>
+      <tr><th>Schock</th><th>Kurve</th><th>ε</th><th>NX im neuen GG</th></tr>
+      <tr><td>G↑ oder T↓ (expansive Fiskal) ⇒ S↓</td><td>S−I nach links</td><td>↑</td><td>↓</td></tr>
+      <tr><td>Konsumzurückhaltung ⇒ S↑</td><td>S−I nach rechts</td><td>↓</td><td>↑</td></tr>
+      <tr><td>Investitionszulage ⇒ I↑</td><td>S−I nach links</td><td>↑</td><td>↓</td></tr>
+      <tr><td>Importzölle / Exportboom / -subvention</td><td>NX nach rechts</td><td>↑</td><td><b>unverändert!</b></td></tr>
+      <tr><td>Importliberalisierung</td><td>NX nach links</td><td>↓</td><td><b>unverändert!</b></td></tr>
+    </table>
+    <div class="trap"><b>Die wichtigste Falle:</b> Verschiebungen der <b>NX-Kurve</b> (Handelspolitik) ändern im GG <b>nur ε, nie NX</b> — denn NX = S−I ist durch Sparen &amp; Investieren festgenagelt. Protektionismus „verbessert“ die Leistungsbilanz nicht, er senkt nur das Handelsvolumen. <b>Nur was S oder I ändert, ändert NX.</b></div>
+  </div>
+
+  <div class="card">
+    <h4>Wechselkurse &amp; Kaufkraftparität</h4>
+    <div class="formel"><b>ε = e · P / P*</b> &nbsp;(real = nominal × Preisverhältnis In-/Ausland)</div>
+    <ul>
+      <li>ε↑ = reale Aufwertung ⇒ inländische Güter relativ teurer ⇒ NX sinken (Bewegung <b>entlang</b> der NX-Kurve).</li>
+      <li><b>KKP:</b> ε = 1 ⇒ e = P*/P. Die Frage „welcher reale WK herrscht bei KKP?“ ist <b>immer 1</b> — egal welche Zahlen.</li>
+      <li>Änderung des nominalen WK: %Δe = π* − π (Differenz der Inflationsraten).</li>
+    </ul>
+    <div class="merk"><b>Rechnung:</b> NAI = S − I(r*) = NX. ε aus NX(ε) = S−I. Bsp.: S−I = −50, NX = 200−500ε ⇒ ε = 0,5. Bei KKP: ε = 1 einsetzen.</div>
+  </div>
+
+  <div class="quiz-slot" data-topic="offen"></div>
+</section>
+
+<!-- ============ 7 · SOLOW ============ -->
+<section class="topic" id="sec-solow">
+  <h2>7 · Das Solow-Wachstumsmodell</h2>
+  <div class="sub">Kapitel 6 · Eine Kernformel, eine Goldene Regel, eine Wachstumsraten-Tabelle.</div>
+  <span class="tag hot">2–3 Fragen pro Klausur</span>
+
+  <div class="card">
+    <div class="formel"><b>Δk = s·f(k) − (δ + n + g)·k</b> &nbsp;·&nbsp; steady state: <b>s·f(k*) = (δ + n + g)·k*</b></div>
+    <ul>
+      <li>k = Kapital pro Effizienzeinheit (ohne techn. Fortschritt: pro Kopf). (δ+n+g)k = „break-even-Investitionen“.</li>
+      <li>k &lt; k* ⇒ Kapital wächst Richtung k*; k &gt; k* ⇒ schrumpft (Konvergenz).</li>
+      <li><b>Endogen</b>: k, y, c. <b>Exogen</b>: s, δ, n, g. — Falle: „y ist exogen“ ist <b>falsch</b>.</li>
+      <li>Sparquote↑ ⇒ Niveaueffekt (höheres k*, y*), aber <b>kein dauerhafter Wachstumseffekt</b>: Wachstum nur im Übergang.</li>
+    </ul>
+  </div>
+
+  <div class="diagram" data-diag="solow"></div>
+
+  <div class="card">
+    <h4>Wachstumsraten-Tabelle (im steady state)</h4>
+    <table>
+      <tr><th>Größe</th><th>wächst mit</th></tr>
+      <tr><td>pro Effizienzeinheit: k, y, c</td><td><b>0</b></td></tr>
+      <tr><td>pro Kopf: K/L, Y/L, C/L</td><td><b>g</b></td></tr>
+      <tr><td>aggregiert: K, Y, C</td><td><b>n + g</b></td></tr>
+    </table>
+    <div class="trap"><b>Meistgestellte Aussagenfrage:</b> Ohne techn. Fortschritt (g=0) wächst der Pro-Kopf-Output im steady state <b>gar nicht</b> — mit Fortschritt genau mit <b>g</b> (nie mit n oder n+g).</div>
+  </div>
+
+  <div class="card">
+    <h4>Goldene Regel</h4>
+    <div class="formel"><b>MPK = δ + n + g</b> &nbsp;(bzw. MPK − δ = n + g)</div>
+    <p style="font-size:14px">Der Kapitalstock, der den Konsum pro Effizienzeinheit maximiert: c* = f(k*) − (δ+n+g)k*. Auch hier wachsen Pro-Kopf-Größen mit g.</p>
+    <h4>Rechenrezept (mit f(k) = √k)</h4>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div>k*: s·√k = (δ+n+g)·k ⇒ √k* = s/(δ+n+g) ⇒ <b>k* = [s/(δ+n+g)]²</b>. Bsp.: s=0,2, δ+n=0,1 ⇒ √k*=2, k*=4, y*=2.</div></div>
+      <div class="step"><div class="n"></div><div>y* = √k*, Konsum c* = (1−s)·y*.</div></div>
+      <div class="step"><div class="n"></div><div>Goldene Regel: MPK = 0,5/√k = δ+n+g ⇒ √k<sub>gold</sub> = 0,5/(δ+n+g). Bei Cobb-Douglas f=k<sup>α</sup> gilt immer <b>s<sub>gold</sub> = α</b>.</div></div>
+      <div class="step"><div class="n"></div><div>Rückwärts: ist k* gegeben, folgt s = (δ+n+g)·k*/f(k*).</div></div>
+    </div>
+  </div>
+
+  <div class="quiz-slot" data-topic="solow"></div>
+</section>
+
+<!-- ============ 8 · KEYNES & IS/LM ============ -->
+<section class="topic" id="sec-islm">
+  <h2>8 · Keynes-Kreuz &amp; IS/LM-Modell</h2>
+  <div class="sub">Kapitel 8 · Multiplikatoren + Verschiebungslogik + die zwei Fallen.</div>
+  <span class="tag hot">2–3 Fragen pro Klausur</span>
+
+  <div class="card">
+    <h4>Keynes-Kreuz &amp; Multiplikatoren</h4>
+    <div class="formel">Y* = autonome Ausgaben/(1−c) &nbsp;·&nbsp; <b>G-Mult. = 1/(1−c)</b> &nbsp;·&nbsp; <b>T-Mult. = −c/(1−c)</b> &nbsp;·&nbsp; Haavelmo (ΔG=ΔT): ΔY = ΔG</div>
+    <ul>
+      <li>c = marginale Konsumquote, 1−c = marginale Sparquote. Bsp.: c=0,75 ⇒ G-Mult. 4, T-Mult. −3. c=0,9 ⇒ 10 und −9.</li>
+      <li>Autonome Änderung (G↑, I↑, Zulage) ⇒ <b>Parallelverschiebung</b> nach oben. Änderung von c ⇒ <b>Drehung</b> (flacher) ⇒ Y* sinkt.</li>
+      <li>C = C̄ + c·(Y−T): C̄ = autonomer Konsum. Die durchschnittliche Quote C/Y<sub>v</sub> ist wegen C̄ &gt; 0 nicht konstant.</li>
+      <li>GG: E(Y) = Y. Bsp.: E = 2.500 + 0,8Y ⇒ Y* = 2.500/0,2 = 12.500.</li>
+    </ul>
+  </div>
+
+  <div class="diagram" data-diag="islm"></div>
+
+  <div class="card">
+    <h4>IS/LM: Verschiebungslogik</h4>
+    <table>
+      <tr><th>Politik</th><th>Kurve</th><th>Y</th><th>i</th><th>Nebeneffekt</th></tr>
+      <tr><td>G↑ / T↓ (expansiv fiskal)</td><td>IS rechts</td><td>↑</td><td>↑</td><td>i↑ ⇒ I↓: <b>crowding out</b></td></tr>
+      <tr><td>G↓ / T↑ (restriktiv fiskal)</td><td>IS links</td><td>↓</td><td>↓</td><td>i↓ ⇒ I↑</td></tr>
+      <tr><td>M↑ (expansiv monetär)</td><td>LM rechts</td><td>↑</td><td>↓</td><td>i↓ ⇒ I↑</td></tr>
+      <tr><td>M↓ (auch rr↑!)</td><td>LM links</td><td>↓</td><td>↑</td><td>IS verschiebt sich <b>nicht</b></td></tr>
+    </table>
+    <div class="merk"><b>Merkhilfe:</b> Fiskalpolitik = IS, Geldpolitik = LM. Eine Erhöhung des Reserve-Einlage-Verhältnisses wirkt wie M↓ ⇒ LM links.</div>
+  </div>
+
+  <div class="card">
+    <h4>Die zwei Spezialfälle — Prüfungsklassiker!</h4>
+    <table>
+      <tr><th></th><th>Liquiditätsfalle</th><th>Investitionsfalle</th></tr>
+      <tr><td><b>Definition</b></td><td>Geldnachfrage vollkommen zinselastisch</td><td>Investitionen vollkommen zinsunelastisch</td></tr>
+      <tr><td><b>Kurvenform</b></td><td>LM <b>horizontal</b></td><td>IS <b>senkrecht</b></td></tr>
+      <tr><td><b>Geldpolitik</b></td><td>wirkungslos: M↑ ändert weder i noch Y</td><td>wirkungslos für Y: LM rechts ⇒ i↓, Y unverändert</td></tr>
+      <tr><td><b>Fiskalpolitik</b></td><td>voll wirksam, kein crowding out (i steigt nicht)</td><td>voll wirksam: i steigt, aber I reagiert nicht ⇒ kein crowding out</td></tr>
+    </table>
+    <div class="trap"><b>Feinheiten:</b> In der Liquiditätsfalle ist „expansive Fiskalpolitik erhöht Zinsen und bewirkt crowding out“ <b>falsch</b>. In der Investitionsfalle hat Fiskalpolitik sehr wohl Zinswirkung (i↑) — nur ohne Investitionseffekt.</div>
+  </div>
+
+  <div class="quiz-slot" data-topic="islm"></div>
+</section>
+
+<!-- ============ 9 · AS/AD ============ -->
+<section class="topic" id="sec-asad">
+  <h2>9 · AS/AD: kurze vs. lange Frist</h2>
+  <div class="sub">Kapitel 9 · Kurzfristig bestimmt die Nachfrage den Output, langfristig nur das Angebot.</div>
+  <span class="tag warm">1–2 Fragen pro Klausur</span>
+
+  <div class="card">
+    <h4>Die drei Kurven</h4>
+    <ul>
+      <li><b>AD</b> (Gesamtnachfrage): fallend im P-Y-Diagramm; aus IS/LM (P↓ ⇒ M/P↑ ⇒ i↓ ⇒ I↑ ⇒ Y↑). Eine Preisänderung ist eine <b>Bewegung entlang</b> AD, keine Verschiebung! Verschoben wird AD durch G, T, M.</li>
+      <li><b>SRAS</b> (kurzfristig): <b>horizontal</b> (starre Preise — keynesianisch). Output nachfragebestimmt.</li>
+      <li><b>LRAS</b> (langfristig): <b>vertikal</b> bei Ȳ (klassisch). Nicht „horizontal“ — beliebte Falschaussage!</li>
+    </ul>
+  </div>
+
+  <div class="diagram" data-diag="asad"></div>
+
+  <div class="card">
+    <h4>Wirkungstabelle (kurz vs. lang)</h4>
+    <table>
+      <tr><th>Schock</th><th>kurzfristig</th><th>langfristig</th></tr>
+      <tr><td>G↑ / M↑ (AD rechts)</td><td>Y↑, P (fast) unverändert</td><td>Y zurück auf Ȳ, nur P↑</td></tr>
+      <tr><td>T↑ (AD links)</td><td>Y↓</td><td>Y zurück auf Ȳ, P↓</td></tr>
+      <tr><td>Ölpreis↓ (günstiger Angebotsschock)</td><td>SRAS runter: P↓, Y↑</td><td>zurück zu Ȳ</td></tr>
+      <tr><td>Ölpreis↑ (ungünstiger Schock)</td><td>SRAS hoch: P↑, Y↓ (<b>Stagflation</b>)</td><td>zurück zu Ȳ (oder Politik akkommodiert ⇒ P dauerhaft↑)</td></tr>
+    </table>
+    <div class="trap"><b>Aussagenfragen:</b> „Langfristig erhöht eine Geldmengenerhöhung das Einkommen“ = <b>falsch</b> (Neutralität: nur P↑). „Horizontale AS-Kurve = keynesianisch“ = <b>richtig</b>. Rezession: kurzfristiges Preisniveau liegt <b>über</b> dem langfristigen.</div>
+  </div>
+
+  <div class="quiz-slot" data-topic="asad"></div>
+</section>
+
+<!-- ============ 10 · PHILLIPS ============ -->
+<section class="topic" id="sec-phillips">
+  <h2>10 · Phillips-Kurve &amp; Okun</h2>
+  <div class="sub">Kapitel 9 · Eine Formel + ein Rechenrezept in 3 Varianten.</div>
+  <span class="tag warm">1–2 Fragen pro Klausur</span>
+
+  <div class="card">
+    <div class="formel"><b>π = π<sup>e</sup> − β·(u − u<sub>n</sub>) + ν</b> &nbsp;(meist π<sup>e</sup> = π<sub>−1</sub>: adaptive Erwartungen)</div>
+    <ul>
+      <li>Kurzfristig (bei gegebenem π<sup>e</sup>): <b>Trade-off</b> Inflation ↔ Arbeitslosigkeit (fallende Kurve).</li>
+      <li>Lage hängt ab von π<sup>e</sup> und Angebotsschocks ν — <b>nicht</b> von G oder der ALQ selbst (das wäre Bewegung auf der Kurve).</li>
+      <li>Langfristig (π = π<sup>e</sup>): u = u<sub>n</sub>, Kurve <b>vertikal</b> — kein dauerhafter Trade-off.</li>
+      <li>Rationale Erwartungen: kein systematisch ausnutzbarer Trade-off (nicht „horizontal“!). Schmerzfreie Desinflation möglich bei Glaubwürdigkeit.</li>
+      <li>Aus der SRAS-Kurve hergeleitet — Phillips &amp; SRAS sind zwei Seiten derselben Medaille. Stagflation (hohe π UND hohe u) durch Angebotsschock möglich.</li>
+    </ul>
+  </div>
+
+  <div class="diagram" data-diag="phillips"></div>
+
+  <div class="card">
+    <h4>Rechenrezept: „zyklische Arbeitslosigkeit halbieren“</h4>
+    <p style="font-size:14px">Gegeben π = π<sub>−1</sub> − β(u − u<sub>n</sub>), aktuell zyklische AL in Höhe von u<sub>n</sub> (also u = 2u<sub>n</sub>).</p>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div>Halbierung: Lücke sinkt von u<sub>n</sub> auf u<sub>n</sub>/2 ⇒ Δu = −u<sub>n</sub>/2.</div></div>
+      <div class="step"><div class="n"></div><div>Δπ = −β·Δu = <b>β·u<sub>n</sub>/2</b> (in %-Punkten).</div></div>
+      <div class="step"><div class="n"></div><div>Bsp.: β=0,75, u<sub>n</sub>=8 % ⇒ Δπ = 0,75·4 = <b>3 pp</b>. β=0,5, u<sub>n</sub>=5 % ⇒ 1,25 pp.</div></div>
+    </div>
+    <div class="trap"><b>Okunsches Gesetz:</b> negativer Zusammenhang zwischen ΔALQ und BIP-Wachstum. Katalog-Falle: ist „Okunsches Gesetz“ als Option dabei → das ist die Antwort; fehlt es → „Keine der Antworten“, denn Phillips = Inflation↔AL, nicht BIP↔AL!</div>
+  </div>
+
+  <div class="quiz-slot" data-topic="phillips"></div>
+</section>
+
+<!-- ============ 11 · POLITIK ============ -->
+<section class="topic" id="sec-politik">
+  <h2>11 · Stabilisierungspolitik &amp; Grundlagen</h2>
+  <div class="sub">Kapitel 1 + 10 · Lags, Stabilisatoren, Regeln vs. Diskretion + Modell-Grundbegriffe.</div>
+  <span class="tag cool">1–2 Fragen pro Klausur</span>
+
+  <div class="card">
+    <h4>Stabilisierungspolitik (Kap. 10)</h4>
+    <ul>
+      <li><b>Inside lag</b> (Erkennen + Beschließen) / <b>Outside lag</b> (Wirkung). Fiskal: langer inside, kurzer outside. Geld: kurzer inside, langer outside. Beide erschweren aktive Stabilisierung.</li>
+      <li><b>Automatische Stabilisatoren</b> wirken ohne inside lag: progressive Einkommensteuer, Arbeitslosenversicherung/Kurzarbeitergeld. <b>Nicht</b> dazu: einkommensunabhängige Steuern (Hunde-, Grundsteuer).</li>
+      <li><b>Zeitinkonsistenz</b> (Anreiz, angekündigte Politik zu brechen) ⇒ Argument für Regelbindung. Regelbindung ≠ passiv; bei Regelbindung besteht das Problem gerade <b>nicht</b>.</li>
+      <li>Unabhängige Zentralbanken ⇒ empirisch <b>niedrigere</b> Inflation. EZB-Ziel: Preisniveaustabilität.</li>
+      <li>Restriktive Fiskalpolitik = G↓ oder T↑. Eine Erhöhung des Kurzarbeitergelds ist <b>expansiv</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>Grundbegriffe aus Kap. 1 (kommen als „Welche Aussage ist falsch?“)</h4>
+    <ul>
+      <li><b>Exogen</b> = Input, außerhalb bestimmt; <b>endogen</b> = Output, im Modell erklärt. Exogene Änderung ⇒ Kurvenverschiebung; endogene ⇒ Bewegung auf der Kurve. „In allen Modellen ist P endogen“ = <b>falsch</b> (Keynes: P fix).</li>
+      <li>Modelle vereinfachen bewusst; unrealistische Annahmen machen sie <b>nicht</b> unbrauchbar.</li>
+      <li><b>Prozyklisch</b>: Konsum, Investitionen (am stärksten), Einkommen, Arbeitszeit. <b>Antizyklisch</b>: Arbeitslosenquote.</li>
+      <li>Klassik = flexible Preise, Dichotomie, Y angebotsbestimmt (lange Frist). Keynes = starre Preise, Y nachfragebestimmt (kurze Frist). „Bei Keynes ist Y durch die Produktionsfunktion fest vorgegeben“ = <b>falsch</b>.</li>
+    </ul>
+  </div>
+
+  <div class="quiz-slot" data-topic="politik"></div>
+</section>
+
+<!-- ============ 12 · OFFENE AUFGABEN (Aufgabe 2) ============ -->
+<section class="topic" id="sec-offene">
+  <h2>12 · Offene Aufgaben (Aufgabe 2)</h2>
+  <div class="sub">1/3 der Note · Wahl 1 aus 2 · Seit Jahren dieselben ~6 Typen mit identischem Aufbau.</div>
+  <span class="tag hot">planbare Punkte</span>
+
+  <div class="card">
+    <h4>So gehst du ran</h4>
+    <ul>
+      <li>Immer gleicher Aufbau: a) „Definieren Sie verbal und algebraisch…“ → b/c) „Berechnen Sie…“ → d/e) „Stellen Sie grafisch dar… Erläutern Sie…“ → f) Transfer/Politik. <b>Definitionen sind Geschenkpunkte.</b></li>
+      <li>Beide Aufgaben kurz lesen, Typ erkennen, die mit dem sichereren Rezept wählen. ~30 min.</li>
+      <li><b>Hinweis-Werte nutzen:</b> klappt eine Teilaufgabe nicht, mit dem Ersatzwert weiterrechnen — Folgefehler kosten nichts.</li>
+      <li><b>Grafiken vollständig beschriften</b> (steht in den Hinweisen): Achsen, alle Kurven, altes und neues GG (A, B), Verschiebungspfeile. Runden auf 4 Nachkommastellen.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>Die 6 wiederkehrenden Typen</h4>
+    <table>
+      <tr><th>Typ</th><th>Inhalt</th><th>Kam dran (u.a.)</th></tr>
+      <tr><td><b>A</b> — Kapitalmarkt → kleine offene VW</td><td>S und r, crowding out, dann Öffnung: NX, ε, Protektionismus-Grafik</td><td>SS 25, WS 23/24, WS 22/23</td></tr>
+      <tr><td><b>B</b> — Geldmarkt → IS/LM</td><td>Multiplikator, Geldmarkt-GG, IS/LM herleiten, Politik mit Zielwert</td><td>SS 25, WS 23/24, WS 21/22</td></tr>
+      <tr><td><b>C</b> — Solow komplett</td><td>Pro-Kopf-Funktion, MPK, steady state, Goldene Regel, Schock + Grafik, Wachstumsraten</td><td>WS 24/25, SS 24, SS 22, SS 23</td></tr>
+      <tr><td><b>D</b> — Produktionsfunktion &amp; Arbeitsmarkt</td><td>Skalenerträge, Arbeitsnachfrage aus Gewinnmax., Mindestlohn-AL, K/L-Schock + Grafik</td><td>SS 24, SS 23, WS 21/22</td></tr>
+      <tr><td><b>E</b> — Keynes-Kreuz &amp; Kapitalmarkt</td><td>GG, Multiplikator herleiten, crowding out kurz vs. lang</td><td>SS 23</td></tr>
+      <tr><td><b>F</b> — AS/AD mit steigender SRAS (+ Phillips)</td><td>AD aus IS+LM, kurzfr. GG, Angebotsschock, Politik mit Zielwert, Phillips-Verschiebung</td><td>WS 24/25, WS 22/23, SS 22</td></tr>
+    </table>
+    <div class="merk"><b>Empfehlung:</b> Lerne <b>Typ C (Solow)</b> und <b>Typ A (kleine offene VW)</b> perfekt — einer war bisher in fast jeder Klausur, beide sind reine Rezept-Aufgaben. Fast immer: 1 Rechenmodell-Aufgabe (A/B/E/F) + 1 Wachstums-/Arbeitsmarkt-Aufgabe (C/D).</div>
+  </div>
+
+  <div class="card">
+    <h4>Definitionsbank — die Sätze, die fast wörtlich Punkte geben</h4>
+    <table>
+      <tr><th>Begriff</th><th>Verbal + algebraisch</th></tr>
+      <tr><td><b>Kapitalmarkt-GG</b></td><td>Der reale Zins passt sich so an, dass Ersparnis = Investitionen: S = Y − C − G = I(r).</td></tr>
+      <tr><td><b>Geldmarkt-GG</b></td><td>Der Zins passt sich so an, dass Angebot an Realkasse = Nachfrage: M/P = L(Y, i).</td></tr>
+      <tr><td><b>IS-Kurve</b></td><td>Alle (r, Y), bei denen der Gütermarkt im GG ist: Y = C(Y−T) + I(r) + G.</td></tr>
+      <tr><td><b>LM-Kurve</b></td><td>Alle (r, Y), bei denen der Geldmarkt im GG ist: M/P = L(Y, r), nach r auflösen.</td></tr>
+      <tr><td><b>GG kleine offene VW</b></td><td>Der reale Wechselkurs passt sich so an, dass NX = S − I(r*), r* exogen.</td></tr>
+      <tr><td><b>Steady state (Solow)</b></td><td>Langfristiges GG mit konstantem k (Δk=0): Investitionen ersetzen genau Abschreibung + Kapitalverwässerung: s·f(k*) = (δ+n)·k*.</td></tr>
+      <tr><td><b>Goldene Regel</b></td><td>Der steady-state-Kapitalstock, der Pro-Kopf-Konsum maximiert: max c = f(k)−(δ+n)k ⇒ MPK = f'(k) = δ+n (+g).</td></tr>
+      <tr><td><b>Konstante Skalenerträge</b></td><td>F(zK, zL) = z·F(K, L). Nachweis Cobb-Douglas: (zK)<sup>α</sup>(zL)<sup>1−α</sup> = z·K<sup>α</sup>L<sup>1−α</sup>.</td></tr>
+      <tr><td><b>Crowding out</b></td><td>Expansive Fiskalpolitik senkt S, r steigt, private Investitionen werden verdrängt. (Nicht im Keynes-Kreuz, nicht in der kleinen offenen VW — dort sinken stattdessen NX.)</td></tr>
+      <tr><td><b>Geldangebotsmultiplikator</b></td><td>m = (cr+1)/(cr+rr): wie viel Geldmenge aus 1 € Basis entsteht, M = m·B. ∂m/∂rr &lt; 0.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h4>Typ A — Kapitalmarkt → kleine offene VW <span style="font-weight:400;color:var(--ink2);font-size:13px">(Musterlösung SS 2025, 2.1)</span></h4>
+    <p style="font-size:13.5px"><b>Angabe:</b> Y = 2.000, G = 400, C = 300 + 0,75(Y−T), T = G, I(r) = 150 − 1.250r.</p>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><b>Kapitalmarkt-GG, S und r:</b> C = 300 + 0,75·1.600 = 1.500 ⇒ S = 2.000 − 1.500 − 400 = 100. I = S: 150 − 1.250r = 100 ⇒ <b>r = 0,04</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>G für r = 0,06:</b> I = 150 − 75 = 75 ⇒ S = 75 ⇒ 2.000 − 1.500 − G = 75 ⇒ <b>G = 425</b> (crowding out: G↑ senkt S, r↑, I↓ von 100 auf 75).</div></div>
+      <div class="step"><div class="n"></div><div><b>Öffnung, r* = 0,02, NX(ε) = 250 − 250ε:</b> I(r*) = 125 ⇒ NX = 100 − 125 = −25. 250 − 250ε = −25 ⇒ <b>ε = 1,1</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>Importzölle (Grafik):</b> NX-Kurve nach rechts, S−I bleibt ⇒ ε↑, LB-Saldo unverändert (−25), Handelsvolumen↓.</div></div>
+      <div class="step"><div class="n"></div><div><b>Fiskalpolitik für ursprüngliches ε:</b> restriktiv (G↓ oder T↑) ⇒ S↑ ⇒ S−I rechts, ε sinkt zurück, NX steigen.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Typ B — Geldmarkt → IS/LM <span style="font-weight:400;color:var(--ink2);font-size:13px">(Musterlösung SS 2025, 2.2)</span></h4>
+    <p style="font-size:13.5px"><b>Angabe:</b> cr = 0,1, rr = 0,15, B = 120, L(Y,i) = 0,16Y − 1.600i, P = 2. Später: G = 300, C = 150 + 0,9(Y−T), T = 340, I(r) = 400 − 1.000r.</p>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><b>Multiplikator:</b> m = 1,1/0,25 = <b>4,4</b> ⇒ M = m·B = 528.</div></div>
+      <div class="step"><div class="n"></div><div><b>Geldmarkt-GG:</b> 528/2 = 264 = 320 − 1.600i ⇒ <b>i = 0,035</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>IS:</b> Y = 150 + 0,9(Y−340) + 400 − 1.000r + 300 ⇒ 0,1Y = 544 − 1.000r ⇒ r = 0,544 − 0,0001Y.</div></div>
+      <div class="step"><div class="n"></div><div><b>Kurzfr. GG (IS = LM, LM: r = 0,0001Y − 0,5):</b> 0,0002Y = 1,044 ⇒ <b>Y = 5.220, r = 0,022</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>G für Ziel Y = 5.100</b> (neue LM r = 0,0001Y − 0,45): r = 0,06 ⇒ 510 = 244 + G − 60 ⇒ <b>G = 326</b>.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Typ C — Solow komplett <span style="font-weight:400;color:var(--ink2);font-size:13px">(Musterlösung WS 2024/25, 2.1)</span></h4>
+    <p style="font-size:13.5px"><b>Angabe:</b> F(K,L) = K<sup>0,5</sup>L<sup>0,5</sup>, δ = 0,07, s = 0,2 (später 0,3), n = 0,03, kein techn. Fortschritt.</p>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><b>Pro-Kopf-Funktion:</b> y = Y/L = (K/L)<sup>0,5</sup> = √k (alles durch L teilen, wegen konstanter Skalenerträge).</div></div>
+      <div class="step"><div class="n"></div><div><b>Grenzprodukt:</b> f'(k) = 0,5·k<sup>−0,5</sup> &gt; 0 und f''(k) &lt; 0 ⇒ konkav (steigt, aber flacher).</div></div>
+      <div class="step"><div class="n"></div><div><b>steady state:</b> 0,2√k = 0,1k ⇒ √k* = 2 ⇒ <b>k* = 4</b>, i* = 0,4, c* = 0,8·2 = 1,6.</div></div>
+      <div class="step"><div class="n"></div><div><b>s steigt auf 0,3:</b> s·f(k) dreht nach oben ⇒ k wächst bis neuer Schnittpunkt: 0,3√k = 0,1k ⇒ <b>k* = 9</b>, y* = 3.</div></div>
+      <div class="step"><div class="n"></div><div><b>Wachstumsraten:</b> y wächst im steady state mit 0 (kein g!); aggregiertes Y mit n = 3 %. Variante mit Goldener Regel: 0,5/√k = δ+n ⇒ k<sub>gold</sub> = 25.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Typ D — Produktionsfunktion &amp; Arbeitsmarkt <span style="font-weight:400;color:var(--ink2);font-size:13px">(SS 2024, 2.2)</span></h4>
+    <p style="font-size:13.5px"><b>Angabe:</b> Y = K<sup>0,5</sup>L<sup>0,5</sup>, L = 10.000, K = 6.400, C = 500 + 0,8(Y−T), G = T = 1.000, vollk. Wettbewerb.</p>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><b>Skalenerträge:</b> F(zK,zL) = z·F(K,L) ✓.</div></div>
+      <div class="step"><div class="n"></div><div><b>Arbeitsnachfrage:</b> Gewinnmax. ⇒ w = MPL = 0,5·(K/L)<sup>0,5</sup> = 0,5·0,8 = <b>0,4</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>L sinkt auf 9.025</b> (Angebot links): w steigt auf 0,5·(6.400/9.025)<sup>0,5</sup> ≈ <b>0,4211</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>Neues Y, C, S:</b> Y = (6.400·9.025)<sup>0,5</sup> = 7.600. C = 500 + 0,8·6.600 = 5.780. S = 7.600 − 5.780 − 1.000 = <b>820</b>.</div></div>
+    </div>
+    <div class="merk"><b>Mindestlohn-Variante (WS 21/22):</b> W = 12, P = 16 ⇒ w = 0,75. L = K·(0,5/0,75)² = 0,4444·K. Arbeitslose = L̄ − L. Abhilfe: K↑ (Nachfrage rechts) oder P↑ (Reallohn W/P sinkt).</div>
+  </div>
+
+  <div class="card">
+    <h4>Typ E — Keynes-Kreuz &amp; crowding out <span style="font-weight:400;color:var(--ink2);font-size:13px">(SS 2023, 2.1)</span></h4>
+    <p style="font-size:13.5px"><b>Angabe:</b> G = T = 1.000, C = 250 + 0,8(Y−T), I = 400 fix. Später: Y = 5.000, I(r) = 1.350 − 8.000r.</p>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><b>GG:</b> Y = 250 + 0,8(Y−1.000) + 400 + 1.000 ⇒ 0,2Y = 850 ⇒ <b>Y* = 4.250</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>Multiplikator:</b> dY/dG = 1/(1−c) = <b>5</b> (1 € G ⇒ +5 € Y).</div></div>
+      <div class="step"><div class="n"></div><div><b>Lange Frist, Kapitalmarkt:</b> C = 3.450 ⇒ S = 550. 1.350 − 8.000r = 550 ⇒ r = 0,1.</div></div>
+      <div class="step"><div class="n"></div><div><b>G auf 1.200:</b> S = 350 ⇒ r = 0,125. I sinkt um genau 200 = ΔG (<b>crowding out</b>).</div></div>
+      <div class="step"><div class="n"></div><div><b>Warum kein crowding out im Keynes-Kreuz?</b> I ist dort exogen (zinsunabhängig), P fix — kein Zinsmechanismus.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Typ F — AS/AD mit steigender SRAS + Phillips <span style="font-weight:400;color:var(--ink2);font-size:13px">(WS 2024/25, 2.2)</span></h4>
+    <p style="font-size:13.5px"><b>Angabe:</b> G = 1.200, T = 1.000, C = 200 + 0,8(Y−T), I = 800 − 2.000r, LM: r = −0,8/P + 0,0001Y. SRAS: Y = 6.500 − 2.000/P.</p>
+    <div class="steps">
+      <div class="step"><div class="n"></div><div><b>AD herleiten:</b> IS: r = 0,7 − 0,0001Y. IS = LM ⇒ <b>Y = 3.500 + 4.000/P</b> (fallende AD).</div></div>
+      <div class="step"><div class="n"></div><div><b>Kurzfr. GG (AD = SRAS):</b> 6.000/P = 3.000 ⇒ <b>P = 2, Y = 5.500</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>Angebotsschock</b> (SRAS: Y = 6.000 − 2.000/P), Ziel Y = 5.200 ⇒ P = 2,5. G: 5.200 = (200+G)/0,4 + 1.600 ⇒ <b>G = 1.240</b>.</div></div>
+      <div class="step"><div class="n"></div><div><b>Phillips</b> (π<sup>e</sup>=0,05, β=0,6, u<sub>n</sub>=0,04): Schock ν 0→0,03 verschiebt die Kurve um 3 pp nach oben. Zykl. AL 0,06 ⇒ π = 0,05 − 0,036 + 0,03 = <b>0,044</b>.</div></div>
+    </div>
+    <div class="merk"><b>Standard-Rechenweg Typ F:</b> (1) AD = IS ∩ LM (r eliminieren, Y(P)), (2) kurzfr. GG = AD ∩ SRAS, (3) Zielwert-Aufgaben rückwärts: gewünschtes Y in SRAS ⇒ P; dann in AD mit unbekanntem G/M auflösen.</div>
+  </div>
+</section>
+
+<!-- ============ FORMELN ============ -->
+<section class="topic" id="sec-formeln">
+  <h2>Formelsammlung — alles auf einer Seite</h2>
+  <div class="sub">Am Vorabend einmal komplett durchgehen.</div>
+
+  <div class="card"><h4>VGR</h4><div class="formel">PW − VL = BWS &nbsp;·&nbsp; BWS + GüSt − GüSub = BIP = C+I+G+EX−IM &nbsp;·&nbsp; BIP + Saldo = BNE &nbsp;·&nbsp; BNE − Abschr. = NNE &nbsp;·&nbsp; NNE − Abgaben + Subv. = VE = ANE + U&amp;V &nbsp;·&nbsp; LQ = ANE/VE</div></div>
+  <div class="card"><h4>Preise</h4><div class="formel">Deflator = BIP<sub>nom</sub>/BIP<sub>real</sub> (Paasche, unterschätzt) &nbsp;·&nbsp; VPI = Laspeyres, überschätzt</div></div>
+  <div class="card"><h4>Produktion &amp; Arbeitsmarkt</h4><div class="formel">Y = K<sup>α</sup>L<sup>1−α</sup>: MPL = (1−α)(K/L)<sup>α</sup>, w = MPL, Lohnquote = 1−α &nbsp;·&nbsp; Mindestlohn: L = K·[(1−α)/w<sub>min</sub>]<sup>1/α</sup> (bei α=0,5: L = K·(0,5/w)²)</div></div>
+  <div class="card"><h4>Geld &amp; Inflation</h4><div class="formel">m = (cr+1)/(cr+rr), M = m·B &nbsp;·&nbsp; M/P = L(Y,i) → i &nbsp;·&nbsp; MV = PY ⇒ π = ΔM/M − ΔY/Y &nbsp;·&nbsp; i = r + π<sup>e</sup>; ex post: r = i − π</div></div>
+  <div class="card"><h4>Offene VW</h4><div class="formel">NX = S − I(r*) &nbsp;·&nbsp; ε = e·P/P*; KKP: ε = 1, e = P*/P &nbsp;·&nbsp; %Δe = π* − π</div></div>
+  <div class="card"><h4>Solow (f(k)=√k)</h4><div class="formel">k* = [s/(δ+n+g)]², y* = √k* &nbsp;·&nbsp; Goldene Regel: MPK = 0,5/√k = δ+n+g; s<sub>gold</sub> = α &nbsp;·&nbsp; Wachstum: Effizienzeinheit 0 · pro Kopf g · aggregiert n+g</div></div>
+  <div class="card"><h4>Keynes / IS-LM</h4><div class="formel">G-Mult. = 1/(1−c) &nbsp;·&nbsp; T-Mult. = −c/(1−c) &nbsp;·&nbsp; ΔG=ΔT ⇒ ΔY=ΔG &nbsp;·&nbsp; LM: M/P = L(Y,r) → r(Y) &nbsp;·&nbsp; S<sub>priv</sub> = (Y−T) − C</div></div>
+  <div class="card"><h4>Phillips &amp; Okun</h4><div class="formel">π = π<sub>−1</sub> − β(u−u<sub>n</sub>) + ν &nbsp;·&nbsp; Halbierung zykl. AL: Δπ = β·(zykl. Lücke)/2 &nbsp;·&nbsp; Okun: ΔALQ ↔ BIP-Wachstum negativ</div></div>
+</section>
+
+<!-- ============ PRÜFUNGSSIMULATION ============ -->
+<section class="topic" id="sec-exam">
+  <h2>Prüfungssimulation</h2>
+  <div class="sub">20 zufällige Fragen, themengewichtet wie Aufgabe 1 der echten Klausur (~60 min = 3 min/Frage).</div>
+  <div class="examhead" id="examstart">
+    <p style="margin:0 0 14px">Es werden 20 Fragen gezogen. Erklärungen erscheinen erst nach dem Beantworten. Am Ende gibt es eine grobe Notenorientierung.</p>
+    <button class="big-btn" id="btn-exam-start">Simulation starten</button>
+  </div>
+  <div id="examarea"></div>
+</section>
+
+</main>
+
+<div class="footer">Makro-Lernkompass · Fortschritt wird lokal in deinem Browser gespeichert · viel Erfolg in der Klausur!</div>
+
+<script>
+const CTX1 = "<b>Eine Volkswirtschaft sei durch folgende Daten gekennzeichnet (Mrd. Euro):</b><table><tr><td>Nettoexporte</td><td class='num'>100</td><td>Konsumausgaben des Staates</td><td class='num'>500</td></tr><tr><td>Bruttowertschöpfung</td><td class='num'>2.200</td><td>Arbeitnehmerentgelt</td><td class='num'>1.200</td></tr><tr><td>Gütersteuern</td><td class='num'>100</td><td>Lohnquote</td><td class='num'>0,8</td></tr><tr><td>Bruttoinlandsprodukt</td><td class='num'>2.200</td><td>Bruttoinvestitionen</td><td class='num'>600</td></tr><tr><td>Abschreibungen</td><td class='num'>400</td><td>Vorleistungen</td><td class='num'>400</td></tr><tr><td>Private Konsumausgaben</td><td class='num'>1.000</td><td>Saldo Primäreinkommen m. übriger Welt</td><td class='num'>−200</td></tr></table>";
+const CTX4 = "<b>Eine Volkswirtschaft sei durch folgende Daten gekennzeichnet (Mrd. Euro):</b><table><tr><td>Importe</td><td class='num'>200</td><td>Subventionen vom Staat</td><td class='num'>300</td></tr><tr><td>Saldo Primäreink. m. übriger Welt</td><td class='num'>100</td><td>Staatsausgaben</td><td class='num'>500</td></tr><tr><td>Gütersubventionen</td><td class='num'>200</td><td>Investitionen</td><td class='num'>300</td></tr><tr><td>Bruttoinlandsprodukt</td><td class='num'>2.300</td><td>Lohnquote</td><td class='num'>0,6</td></tr><tr><td>Abschreibungen</td><td class='num'>400</td><td>Produktionswert</td><td class='num'>2.600</td></tr><tr><td>Private Konsumausgaben</td><td class='num'>1.400</td><td>Vorleistungen</td><td class='num'>500</td></tr><tr><td>Produktions- u. Importabgaben an Staat</td><td class='num'>300</td><td></td><td></td></tr></table>";
+const CTX8 = "<b>Eine Volkswirtschaft sei durch folgende Daten gekennzeichnet (Mrd. Euro):</b><table><tr><td>Bruttowertschöpfung</td><td class='num'>2.900</td><td>Konsumausgaben des Staates</td><td class='num'>500</td></tr><tr><td>Gütersteuern</td><td class='num'>200</td><td>Volkseinkommen</td><td class='num'>2.000</td></tr><tr><td>Bruttonationaleinkommen</td><td class='num'>2.200</td><td>Gütersubventionen</td><td class='num'>300</td></tr><tr><td>Importe</td><td class='num'>500</td><td>Investitionen</td><td class='num'>600</td></tr><tr><td>Private Konsumausgaben</td><td class='num'>1.200</td><td>Nettonationaleinkommen</td><td class='num'>1.900</td></tr><tr><td>Vorleistungen</td><td class='num'>300</td><td>unterstellte Bankgebühr</td><td class='num'>0</td></tr></table>";
+
+const DATA = [
+// ============ VGR ============
+{t:"vgr", n:"Katalog 1.1", ctx:CTX1, q:"Wie hoch ist der Produktionswert der Volkswirtschaft?",
+ o:["1.800","1.900","2.400","2.600","2.800"], a:3,
+ e:"Entstehungsseite rückwärts: Produktionswert = Bruttowertschöpfung + Vorleistungen = 2.200 + 400 = <b>2.600</b>."},
+{t:"vgr", n:"Katalog 1.2", ctx:CTX1, q:"Wie hoch ist das Nettonationaleinkommen der Volkswirtschaft?",
+ o:["1.400","1.500","1.600","1.800","2.000"], a:2,
+ e:"BNE = BIP + Saldo Primäreinkommen = 2.200 + (−200) = 2.000. NNE = BNE − Abschreibungen = 2.000 − 400 = <b>1.600</b>. Vorzeichen des Saldos beachten!"},
+{t:"vgr", n:"Katalog 1.3", ctx:CTX1, q:"Wie hoch ist das Unternehmens- und Vermögenseinkommen der Volkswirtschaft?",
+ o:["100","300","500","700","900"], a:1,
+ e:"Die Lohnquote bezieht sich aufs <b>Volkseinkommen</b>: VE = Arbeitnehmerentgelt / Lohnquote = 1.200/0,8 = 1.500. U&V = VE − ANE = 1.500 − 1.200 = <b>300</b> (= 0,2 · 1.500)."},
+{t:"vgr", n:"Katalog 4.1", ctx:CTX4, q:"Wie hoch sind die Exporte der Volkswirtschaft?",
+ o:["0","100","200","300","400"], a:3,
+ e:"Verwendungsseite: BIP = C + I + G + EX − IM ⇒ 2.300 = 1.400 + 300 + 500 + EX − 200 ⇒ EX = <b>300</b>."},
+{t:"vgr", n:"Katalog 4.2", ctx:CTX4, q:"Wie hoch sind die Gütersteuern der Volkswirtschaft?",
+ o:["0","100","200","300","400"], a:4,
+ e:"BWS = PW − VL = 2.600 − 500 = 2.100. BIP = BWS + Gütersteuern − Gütersubventionen ⇒ 2.300 = 2.100 + GüSt − 200 ⇒ GüSt = <b>400</b>."},
+{t:"vgr", n:"Katalog 4.3", ctx:CTX4, q:"Wie hoch ist das Unternehmens- und Vermögenseinkommen der Volkswirtschaft?",
+ o:["500","700","800","900","1.000"], a:2,
+ e:"BNE = 2.300 + 100 = 2.400; NNE = 2.400 − 400 = 2.000; VE = 2.000 − 300 (Prod.&Imp.-Abgaben) + 300 (Subventionen) = 2.000. U&V = (1 − 0,6) · 2.000 = <b>800</b>."},
+{t:"vgr", n:"Katalog 8.1", ctx:CTX8, q:"Wie hoch sind die Abschreibungen in der Volkswirtschaft?",
+ o:["100","200","300","400","500"], a:2,
+ e:"Einfach die Leiter umstellen: Abschreibungen = BNE − NNE = 2.200 − 1.900 = <b>300</b>."},
+{t:"vgr", n:"Katalog 8.2", ctx:CTX8, q:"Wie hoch ist der Saldo der Primäreinkommen mit der übrigen Welt?",
+ o:["−600","−300","0","300","600"], a:0,
+ e:"Erst BIP über die Entstehungsseite: BIP = BWS + GüSt − GüSub = 2.900 + 200 − 300 = 2.800. Saldo = BNE − BIP = 2.200 − 2.800 = <b>−600</b>."},
+{t:"vgr", n:"Katalog 8.3", ctx:CTX8, q:"Wie hoch sind die Exporte der Volkswirtschaft?",
+ o:["200","400","600","800","1.000"], a:4,
+ e:"BIP = 2.800 (aus 8.2). Verwendungsseite: 2.800 = 1.200 + 600 + 500 + EX − 500 ⇒ EX = <b>1.000</b>."},
+{t:"vgr", n:"Katalog 6.3", ctx:"<b>Gegeben:</b> Unternehmens- und Vermögenseinkommen = 360, Lohnquote = 0,8.", q:"Wie hoch ist das Volkseinkommen?",
+ o:["450","1.200","1.440","1.800","2.100"], a:3,
+ e:"U&V = (1 − Lohnquote) · VE ⇒ 360 = 0,2 · VE ⇒ VE = <b>1.800</b>. Die Rechnung funktioniert auch rückwärts!"},
+{t:"vgr", n:"Katalog 7.4", q:"Welche der folgenden Aussagen ist richtig?",
+ o:["Das Bruttoinlandsprodukt ist das optimale Maß der ökonomischen Wohlfahrt.","Exporte sind wohlfahrtssteigernd, Importe wohlfahrtsmindernd.","Ein Leistungsbilanzdefizit reflektiert immer eine Schwäche des Standortes.","Während es bei der Inflation viele Nachteile gibt, ergeben sich bei der Deflation nur Vorteile.","Keine der Aussagen a) – d) ist richtig."], a:4,
+ e:"Alle vier Aussagen sind falsch: BIP ist ein <b>unvollkommenes</b> Wohlfahrtsmaß (Hausarbeit, Schattenwirtschaft, Umwelt fehlen); Importe erhöhen die Konsummöglichkeiten; ein Leistungsbilanzdefizit kann z.B. attraktive Investitionsbedingungen spiegeln; Deflation hat gravierende Nachteile. ⇒ <b>e</b>."},
+{t:"vgr", n:"Katalog 9.4", q:"Welche der folgenden Aussagen ist richtig?",
+ o:["Das BIP umfasst die Gesamtheit aller Einkommen, die von Inländern erzielt werden.","BNE und BIP sind dann identisch, wenn im Ausland das gleiche verdient wird wie im Inland.","Das BNE umfasst das Volkseinkommen abzüglich Steuereinnahmen.","Einkommen von Ausländern im Inland gehen in das BIP ein, Einkommen von Inländern im Ausland nicht.","Einkommen von Inländern im Ausland gehen in das BIP ein, Einkommen von Ausländern im Inland nicht."], a:3,
+ e:"BIP = <b>Inlandskonzept</b>: Es zählt, was <i>im Inland</i> produziert/verdient wird — egal von wem. Einkommen von Inländern im Ausland stecken dagegen im BNE (Inländerkonzept). a beschreibt das BNE, e ist genau verdreht. ⇒ <b>d</b>."},
+
+// ============ PREISINDIZES ============
+{t:"preis", n:"Katalog 111", q:"Welche der folgenden Aussagen zum Preisindex der Lebenshaltung (VPI) ist falsch?",
+ o:["Er verdichtet die Preise einer Vielzahl von Gütern in einem Index, der das gesamtwirtschaftliche Preisniveau beschreibt.","Er berücksichtigt nicht die Möglichkeit von Gütersubstitution infolge sich ändernder Preise.","Er wird unter Verwendung eines festen Warenkorbes berechnet (Laspeyres-Index).","Er erfasst die Preise aller Waren und Güter, die im Inland erzeugt werden.","Er überschätzt tendenziell den wahren Anstieg der Lebenshaltungskosten."], a:3,
+ e:"„Alle im Inland erzeugten Güter“ beschreibt den <b>BIP-Deflator</b>. Der VPI erfasst die von privaten Haushalten <i>gekauften</i> Güter (inkl. Importe). Der Rest stimmt: Laspeyres, fester Warenkorb, keine Substitution, Überschätzung. ⇒ <b>d</b>."},
+{t:"preis", n:"Katalog 112", q:"Welche der folgenden Aussagen zum BIP-Deflator ist falsch?",
+ o:["Er verdichtet die Preise einer Vielzahl von Gütern in einem Index, der das gesamtwirtschaftliche Preisniveau beschreibt.","Er erfasst die Preise aller Waren und Güter, die im Inland erzeugt werden.","Er wird unter Verwendung eines flexiblen Warenkorbes berechnet (Paasche-Index).","Er berücksichtigt nicht die Möglichkeit von Gütersubstitution infolge sich ändernder Preise.","Er schätzt die Inflation in der Regel geringer ein als der Preisindex der Lebenshaltung."], a:3,
+ e:"Der Deflator ist ein <b>Paasche-Index mit aktuellen Mengen</b> — er bildet Substitution gerade ab (deshalb unterschätzt er die Teuerung eher). „Berücksichtigt Substitution nicht“ gilt für den VPI. ⇒ <b>d</b>."},
+{t:"preis", n:"Katalog 113", q:"Welche der folgenden Aussagen zum BIP-Deflator ist falsch?",
+ o:["Er misst den Preis einer durchschnittlichen produzierten Einheit relativ zum Preis eines Basisjahres.","Er berücksichtigt keine Preisänderungen importierter Güter.","Er wird unter Verwendung eines festen Warenkorbes berechnet (Laspeyres-Index).","Er berücksichtigt auch Preisänderungen von solchen Gütern, die anschließend von Unternehmen erworben werden.","Er unterschätzt den wahren Anstieg der Lebenshaltungskosten."], a:2,
+ e:"Der Deflator ist <b>kein</b> Laspeyres-, sondern ein <b>Paasche-Index</b> (flexible Mengen des Berichtsjahres). b und d stimmen: nur im Inland erzeugte Güter, auch Investitionsgüter. ⇒ <b>c</b>."},
+{t:"preis", n:"Katalog 114", q:"Welche der folgenden Aussagen zum Verbraucherpreisindex ist falsch?",
+ o:["Er verdichtet die Preise einer Vielzahl von Gütern in einem Index, der das gesamtwirtschaftliche Preisniveau beschreibt.","Er erfasst die Preise aller Waren und Güter, die im Inland erzeugt werden.","Er wird unter Verwendung eines festen Warenkorbes berechnet (Laspeyres-Index).","Er berücksichtigt nicht die Möglichkeit von Gütersubstitution infolge sich ändernder Preise.","Er überschätzt den wahren Anstieg der Lebenshaltungskosten."], a:1,
+ e:"Gleiches Muster wie Katalog 111: Der VPI misst den <b>Warenkorb der privaten Haushalte</b> (auch Importgüter!), nicht die im Inland erzeugten Güter — das ist der Deflator. ⇒ <b>b</b>."},
+{t:"preis", n:"Katalog 115", q:"Welche der folgenden Aussagen zum BIP-Deflator ist falsch?",
+ o:["Er verdichtet die Preise einer Vielzahl von Gütern in einem Index, der das gesamtwirtschaftliche Preisniveau beschreibt.","Er berücksichtigt die Möglichkeit von Gütersubstitution infolge sich ändernder Preise.","Er wird unter Verwendung eines festen Warenkorbes berechnet (Laspeyres-Index).","Er erfasst die Preise aller Waren und Güter, die im Inland erzeugt werden.","Er unterschätzt tendenziell die tatsächliche Steigerung der Lebenshaltungskosten."], a:2,
+ e:"Wieder die Laspeyres-Falle: Der Deflator ist ein <b>Paasche-Index</b> mit flexiblem Warenkorb. b, d, e sind korrekte Deflator-Eigenschaften. ⇒ <b>c</b>."},
+{t:"preis", n:"Katalog 116", q:"Der Preisindex der Lebenshaltung sei um 4% gestiegen, der BIP-Deflator um 3%. Welche Aussage kann die unterschiedliche Preisentwicklung NICHT erklären?",
+ o:["Die Preise von ausländischen Importgütern sind in größerem Umfang gestiegen als die Preise inländischer Güter.","Da der BIP-Deflator ein Laspeyres-Index ist, unterschätzt dieser tendenziell Preissteigerungen.","Der Preisindex der Lebenshaltung überschätzt tendenziell Preissteigerungen, da die Möglichkeit der Gütersubstitution nicht berücksichtigt wird.","Die Preise von Gütern, die ausschließlich von öffentlichen Haushalten erworben werden, sind unterdurchschnittlich gestiegen.","Die Preise von Gütern, die ausschließlich von Unternehmen erworben werden, sind unterdurchschnittlich gestiegen."], a:1,
+ e:"b ist inhaltlich falsch: Der Deflator ist ein <b>Paasche</b>-Index. Eine falsche Aussage kann nichts erklären. a, c, d, e sind alles gültige Gründe (Importe nur im VPI; Staats- und Unternehmensgüter nur im Deflator; Substitutionsverzerrung). ⇒ <b>b</b>."},
+{t:"preis", n:"Klausur SS 2025, 1.5", q:"Das nominale BIP betrug 2019 3.170 Mrd. €, 2024 3.990 Mrd. €. Der BIP-Deflator stieg im gleichen Zeitraum von 100 auf 114. Wie hoch ist die durchschnittliche jährliche Wachstumsrate des realen BIP (gerundet)?",
+ o:["1%","2%","3%","4%","5%"], a:1,
+ e:"Reales BIP 2024 = 3.990/1,14 = 3.500. Gesamtwachstum: 3.500/3.170 − 1 ≈ 10,4% über 5 Jahre ⇒ ca. <b>2% pro Jahr</b>."},
+
+// ============ ARBEITSMARKT ============
+{t:"arbeit", n:"Katalog 82", q:"Durch die Einführung eines Mindestlohns oberhalb des Gleichgewichtslohns kommt es in der klassischen Theorie zu einem Anstieg der …",
+ o:["… friktionellen Arbeitslosigkeit.","… saisonalen Arbeitslosigkeit.","… konjunkturellen Arbeitslosigkeit.","… strukturellen Arbeitslosigkeit.","Keine der Antworten a) bis d) ist zutreffend."], a:3,
+ e:"Reallohn dauerhaft über dem Gleichgewicht (Mindestlohn, Gewerkschaften, Effizienzlöhne) = <b>strukturelle</b> Arbeitslosigkeit. ⇒ <b>d</b>."},
+{t:"arbeit", n:"Katalog 83", ctx:"F(K,L) = K<sup>0,5</sup>L<sup>0,5</sup>, jeweils 10.000 Einheiten Kapital und Arbeit.", q:"Welche der folgenden Aussagen ist richtig?",
+ o:["Ein Mindestlohn ruft umso mehr Arbeitslosigkeit hervor, je steiler die Arbeitsnachfragekurve ist.","Ein gesetzlicher Mindestlohn von 0,75 führt nicht zu Arbeitslosigkeit.","Bei einem Mindestlohn von 1 werden 5.000 Menschen arbeitslos.","Im Gleichgewicht ist die Lohnquote genauso hoch wie der Reallohn.","Eine Reduktion des Kapitalstocks K hat keine Auswirkungen auf den gleichgewichtigen Reallohn."], a:3,
+ e:"w* = MPL = 0,5·(K/L)<sup>0,5</sup> = 0,5 (bei K = L). Lohnquote bei Cobb-Douglas = Arbeitsexponent = 0,5. Beide 0,5 ⇒ <b>d</b> richtig. Zu c: Bei w<sub>min</sub>=1 gilt L = 10.000·(0,5/1)² = 2.500 ⇒ 7.500 arbeitslos (nicht 5.000). b falsch (0,75 &gt; 0,5 erzeugt AL), a falsch (flacher = mehr AL), e falsch (K↓ senkt MPL und damit w*)."},
+{t:"arbeit", n:"Katalog 84", ctx:"F(K,L) = K<sup>0,5</sup>L<sup>0,5</sup>, jeweils 10.000 Einheiten Kapital und Arbeit.", q:"Welche der folgenden Aussagen ist falsch?",
+ o:["Ein gesetzlicher Mindestlohn von 0,5 führt nicht zu Arbeitslosigkeit.","Im Gleichgewicht ist die Lohnquote genauso hoch wie der Reallohn.","Bei einem Mindestlohn von 1 sinkt das Arbeitsangebot.","Wird ein Mindestlohn von 1 eingeführt, so kommt es zu Arbeitslosigkeit.","Ein Mindestlohn ruft umso mehr Arbeitslosigkeit hervor, je flacher die Arbeitsnachfragekurve ist."], a:2,
+ e:"Das <b>Arbeitsangebot sinkt durch einen Mindestlohn nicht</b> — nur die nachgefragte Beschäftigung sinkt, die Differenz ist Arbeitslosigkeit. a stimmt (0,5 = Gleichgewichtslohn), b stimmt (beide 0,5), d stimmt, e stimmt (elastische Nachfrage ⇒ großer Beschäftigungsverlust). ⇒ <b>c</b>."},
+{t:"arbeit", n:"Katalog 85", q:"In einer Volkswirtschaft herrsche Arbeitslosigkeit infolge von Reallohnstarrheit. Welche Auswirkung hat ein Anstieg des Arbeitsangebots?",
+ o:["Die Beschäftigung steigt.","Die Beschäftigung sinkt.","Die Höhe der Arbeitslosigkeit steigt.","Die Höhe der Arbeitslosigkeit sinkt.","Keine der Antworten a) bis d) ist richtig."], a:2,
+ e:"Bei festgeklemmtem Reallohn ist die Beschäftigung <b>nachfragebestimmt</b> und bleibt konstant. Mehr Arbeitsangebot bei gleicher Beschäftigung ⇒ <b>mehr Arbeitslose</b>. ⇒ <b>c</b>."},
+{t:"arbeit", n:"Katalog 87", q:"Es herrsche Arbeitslosigkeit infolge von Reallohnstarrheit. Welche Auswirkung hat ceteris paribus ein Rückgang des Arbeitsangebots infolge des demografischen Wandels?",
+ o:["Die Beschäftigung steigt.","Der Reallohn sinkt.","Die Höhe der Arbeitslosigkeit steigt.","Die Höhe der Arbeitslosigkeit sinkt.","Keine der Antworten a) bis d) ist richtig."], a:3,
+ e:"Spiegelbild zu Katalog 85: Lohn starr, Beschäftigung bleibt nachfragebestimmt konstant ⇒ weniger Anbieter bei gleicher Beschäftigung ⇒ <b>Arbeitslosigkeit sinkt</b>. ⇒ <b>d</b>."},
+{t:"arbeit", n:"Katalog 88", q:"Wie wirkt sich eine exogene Verringerung des Kapitalstocks aus, wenn Y = K<sup>0,5</sup>L<sup>0,5</sup> zugrunde gelegt wird?",
+ o:["Die Arbeitsnachfragekurve verschiebt sich nach rechts.","Die Arbeitsnachfragekurve verschiebt sich nicht.","Die Arbeitsnachfragekurve verschiebt sich nach links.","Bei exogen gegebenem Arbeitsangebot steigt der Reallohn.","Bei exogen gegebenem Arbeitsangebot sinkt die Beschäftigung."], a:2,
+ e:"MPL = 0,5·(K/L)<sup>0,5</sup> sinkt, wenn K sinkt ⇒ <b>Arbeitsnachfrage nach links</b>. Bei fixem Angebot und flexiblem Lohn sinkt dann der Reallohn (nicht steigt), Beschäftigung bleibt. ⇒ <b>c</b>."},
+{t:"arbeit", n:"Katalog 89", q:"Was ist (makroökonomisch gesehen) keine Ursache von Arbeitslosigkeit?",
+ o:["zu niedrige Zinsen","ein Rückgang der gesamtwirtschaftlichen Nachfrage","Jahreszeiten","zu hohe Reallöhne","Suchfriktionen"], a:0,
+ e:"Nachfragerückgang ⇒ konjunkturelle AL; Jahreszeiten ⇒ saisonale; zu hohe Reallöhne ⇒ strukturelle; Suchfriktionen ⇒ friktionelle. <b>Zu niedrige Zinsen</b> erzeugen keine Arbeitslosigkeit — eher das Gegenteil. ⇒ <b>a</b>."},
+{t:"arbeit", n:"Katalog 141", ctx:"F(K,L) = K<sup>0,5</sup>L<sup>0,5</sup>, K = 50.000, L = 500.", q:"Welche der folgenden Aussagen ist falsch?",
+ o:["Die Produktionsfunktion F weist konstante Skalenerträge auf.","Die Produktionsfunktion F weist ein abnehmendes, positives Grenzprodukt der Arbeit auf.","Die Produktionsfunktion F weist ein abnehmendes, positives Grenzprodukt des Kapitals auf.","Unter vollkommener Konkurrenz beträgt der gleichgewichtige Reallohn 5.","Unter vollkommener Konkurrenz beträgt die Lohnquote 0,7."], a:4,
+ e:"Bei Cobb-Douglas ist die <b>Lohnquote = Arbeitsexponent = 0,5</b>, nicht 0,7. d stimmt: w = MPL = 0,5·(50.000/500)<sup>0,5</sup> = 0,5·10 = 5. a–c sind Standardeigenschaften (α+β = 1). ⇒ <b>e</b>."},
+{t:"arbeit", n:"Katalog 144", q:"Bei gegebener Cobb-Douglas-Technologie Y = K<sup>α</sup>L<sup>β</sup> mit α, β &gt; 0 ist welche Aussage richtig?",
+ o:["Für α = β = 1 gilt: Erhöhen sich beide Inputs um den Faktor fünf, erhöht sich der Output um den Faktor fünf.","Für α + β = 1 gilt: Erhöhen sich beide Inputs um den Faktor fünf, erhöht sich der Output um den Faktor fünf.","Für α + β > 1 gilt: Es liegt immer ein abnehmendes Grenzprodukt für Kapital und Arbeit vor.","Für α + β < 1 gilt: Es liegt immer ein zunehmendes Grenzprodukt für Kapital vor.","Das Grenzprodukt des Kapitals ist gleich 1/(α − β) für alle K."], a:1,
+ e:"α + β = 1 ⇒ <b>konstante Skalenerträge</b>: F(5K, 5L) = 5<sup>α+β</sup>·F(K,L) = 5·F(K,L). Bei α = β = 1 wäre der Faktor 5² = 25 (a falsch). ⇒ <b>b</b>."},
+{t:"arbeit", n:"Klausur SS 2025, 1.6", ctx:"Y = K<sup>0,5</sup>L<sup>0,5</sup>, vollkommener Wettbewerb, fixes Arbeitsangebot L̄ = 2.000, K = 5.000. Realer Mindestlohn: 1.", q:"Welche der folgenden Aussagen ist richtig?",
+ o:["Der Mindestlohn liegt unterhalb des markträumenden Reallohns; es herrscht Vollbeschäftigung L = 2.000.","Der Mindestlohn liegt unterhalb des markträumenden Reallohns; es gibt Arbeitslosigkeit von 500.","Der Mindestlohn liegt oberhalb des markträumenden Reallohns; es gibt Arbeitslosigkeit von 750.","Der Mindestlohn liegt oberhalb des markträumenden Reallohns; es gibt Arbeitslosigkeit von 1.250.","Der Mindestlohn liegt oberhalb des markträumenden Reallohns; es herrscht Vollbeschäftigung L = 2.000."], a:2,
+ e:"w* = 0,5·(5.000/2.000)<sup>0,5</sup> = 0,5·1,58 ≈ 0,79 &lt; 1 ⇒ Mindestlohn bindet. Beschäftigung: 1 = 0,5·(5.000/L)<sup>0,5</sup> ⇒ (5.000/L) = 4 ⇒ L = 1.250 ⇒ AL = 2.000 − 1.250 = <b>750</b>. ⇒ <b>c</b>."},
+
+// ============ GELD ============
+{t:"geld", n:"Katalog 91", q:"Was versteht man unter Seignorage?",
+ o:["Den Anstieg der nominalen Geldmenge.","Die Einnahmen aus dem Drucken von Geld.","Den Anteil der Staatsverschuldung, der durch das Ausland finanziert wird.","Die Reduzierung der Steuereinnahmen während einer Hyperinflation.","Das Ausnutzen von Preisunterschieden für gleiche Güter auf verschiedenen Märkten."], a:1,
+ e:"Seignorage = <b>Einnahmen des Staates aus der Geldschöpfung</b> („Inflationssteuer“). ⇒ <b>b</b>."},
+{t:"geld", n:"Katalog 90", q:"Die Reserven der Banken sind gestiegen, weil Kreditvergabe als zu riskant gilt. Welche Auswirkung hat dies ceteris paribus?",
+ o:["Es steht weniger Bargeld für das Publikum zur Verfügung.","Der Geldangebotsmultiplikator steigt.","Der Geldangebotsmultiplikator sinkt.","Das Reserve-Einlage-Verhältnis bleibt unverändert.","Die monetäre Basis sinkt."], a:2,
+ e:"Mehr Reserven ⇒ rr = R/D steigt ⇒ m = (cr+1)/(cr+rr) <b>sinkt</b>. ⇒ <b>c</b>."},
+{t:"geld", n:"Katalog 93", q:"In Discountern wurde die Zahlung mit EC-Karte eingeführt. Welche Folgen könnte eine solche Maßnahme haben?",
+ o:["Das Publikum kauft mehr, deshalb steigt die monetäre Basis.","Das Publikum hält weniger Bargeld, deshalb steigt der Geldmengenmultiplikator.","Das Publikum benötigt mehr Bargeld, deshalb steigt das Bargeld-Einlage-Verhältnis.","Es entstehen vermehrt shoeleather costs.","Das Publikum hält weniger Bargeld, deshalb sinkt das Geldangebot."], a:1,
+ e:"Kartenzahlung ⇒ weniger Bargeldhaltung ⇒ cr sinkt ⇒ m = (cr+1)/(cr+rr) <b>steigt</b> ⇒ Geldangebot steigt (bei gegebener Basis). ⇒ <b>b</b>."},
+{t:"geld", n:"Katalog 94", q:"In der Finanzkrise sind die Bankreserven stark angestiegen, weil Banken kaum mehr Geld verliehen. Wie wirkte sich das auf das Geldangebot aus?",
+ o:["Die monetäre Basis nahm ab.","Das Reserve-Einlage-Verhältnis sank.","Die monetäre Basis nahm zu.","Der Geldangebotsmultiplikator blieb unverändert.","Der Geldangebotsmultiplikator stieg."], a:2,
+ e:"Achtung, Feinheit: Reserven sind Teil der Basis B = C + R ⇒ steigen die Reserven stark, <b>wächst die monetäre Basis</b>. Gleichzeitig steigt rr, der Multiplikator <i>sinkt</i> (d und e falsch) — deshalb wuchs M trotz wachsender Basis kaum. ⇒ <b>c</b>."},
+{t:"geld", n:"Katalog 95", q:"Kauft die EZB im Rahmen von Offenmarktoperationen Staatsanleihen vom Publikum, so führt dies ceteris paribus …",
+ o:["… zu einer Erhöhung des Geldangebotsmultiplikators.","… zu einer Erhöhung des Geldangebots.","… zu einer Verringerung der monetären Basis.","… zu einer Verringerung des Geldangebots.","… zu einer Verringerung des Geldangebotsmultiplikators."], a:1,
+ e:"Wertpapierkauf ⇒ Zentralbank zahlt mit neu geschaffenem Geld ⇒ <b>Basis B steigt ⇒ M = m·B steigt</b>. Der Multiplikator selbst ändert sich nicht (a, e falsch). ⇒ <b>b</b>."},
+{t:"geld", n:"Katalog 98", q:"Bei einem Bargeld-Einlage-Verhältnis von 0,45 und einem Reserve-Einlage-Verhältnis von 0,01 ergibt sich ein Geldmengenmultiplikator von:",
+ o:["3,15","2,64","2,20","0,46","0,32"], a:0,
+ e:"m = (cr+1)/(cr+rr) = 1,45/0,46 ≈ <b>3,15</b>. ⇒ <b>a</b>."},
+{t:"geld", n:"Katalog 99", q:"Kauft die Zentralbank im Rahmen von Offenmarktoperationen Wertpapiere vom Publikum, so führt dies ceteris paribus …",
+ o:["… zu einer Verringerung der monetären Basis.","… zu einer Verringerung des Geldangebotsmultiplikators.","… zu einer Erhöhung des Geldangebotsmultiplikators.","… zu einer Erhöhung des Geldangebots.","… zu einer Verringerung des Geldangebots."], a:3,
+ e:"Kauf ⇒ B steigt ⇒ <b>M steigt</b>; m bleibt unverändert. ⇒ <b>d</b>."},
+{t:"geld", n:"Katalog 100", q:"Bei einem Bargeld-Einlage-Verhältnis von 0,4 und einem Reserve-Einlage-Verhältnis von 0,04 ergibt sich ein Geldmengenmultiplikator von ca.:",
+ o:["0,31","0,64","2,36","2,94","3,18"], a:4,
+ e:"m = 1,4/0,44 ≈ <b>3,18</b>. ⇒ <b>e</b>."},
+{t:"geld", n:"Katalog 101", q:"Was ist in allen Geldmengenkonzepten enthalten?",
+ o:["Wechsel","Spareinlagen","Bargeld","Termineinlagen","Repogeschäfte"], a:2,
+ e:"<b>Bargeld</b> steckt in M1, M2 und M3. Spar- und Termineinlagen kommen erst in M2/M3 dazu. ⇒ <b>c</b>."},
+{t:"geld", n:"Katalog 102", q:"Die nominale Geldmenge betrage M = 3.705. Das Bargeld-Einlage-Verhältnis steigt um 10 Prozent. Welche Wirkung ergibt sich auf die nominale Geldmenge?",
+ o:["Sie steigt um mehr als 10 Prozent.","Sie steigt um weniger als 10 Prozent.","Sie bleibt unverändert.","Sie sinkt zunächst und steigt dann wieder an.","Sie sinkt."], a:4,
+ e:"cr steigt ⇒ m = (cr+1)/(cr+rr) sinkt (Bargeld nimmt am Geldschöpfungsprozess nicht teil) ⇒ bei gegebener Basis <b>sinkt M</b>. ⇒ <b>e</b>."},
+{t:"geld", n:"Katalog 105", q:"2008/09 wuchs die monetäre Basis in der Eurozone deutlich, während sich das Geldmengenwachstum abschwächte. Was ist eine mögliche Erklärung im Rahmen des Geldschöpfungsprozesses?",
+ o:["Dies reflektierte die geringere Inflation, die durch die Rezession verursacht wurde.","Banken verliehen an andere Banken nur noch eingeschränkt Geld.","Der Geldangebotsmultiplikator nahm stark zu.","Die Europäische Zentralbank erhöhte die Zinsen.","Die EZB versuchte durch eine Reduktion der Geldmenge die Finanzkrise abzuschwächen."], a:1,
+ e:"Banken horteten Reserven statt zu verleihen ⇒ rr stieg ⇒ <b>m sank</b> ⇒ trotz stark wachsender Basis wuchs M kaum. ⇒ <b>b</b>."},
+{t:"geld", n:"Katalog 106", q:"Welche der folgenden Aussagen ist falsch? Das Herabsetzen des Mindestreservesatzes durch die Zentralbank …",
+ o:["… vermindert das Reserve-Einlage-Verhältnis.","… erhöht den Geldangebotsmultiplikator.","… erhöht das Geldangebot.","… erhöht die monetäre Basis.","Keine der Aussagen a) bis d) ist falsch."], a:3,
+ e:"Mindestreservepolitik wirkt über den <b>Multiplikator</b>, nicht über die Basis: rr ↓ ⇒ m ↑ ⇒ M ↑, aber <b>B bleibt unverändert</b>. ⇒ <b>d</b>."},
+{t:"geld", n:"Katalog 110", q:"Welche der folgenden Aussagen ist falsch? Verkauft die Zentralbank im Rahmen von Offenmarktoperationen Wertpapiere ans Publikum, so führt dies ceteris paribus …",
+ o:["… zu einer Senkung der monetären Basis.","… zu einer Senkung des Geldangebots.","… zu einer Senkung des Bargeld-Einlage-Verhältnisses.","… nicht zu einer Änderung des Reserve-Einlage-Verhältnisses.","… nicht zu einer Änderung des Geldangebotsmultiplikators."], a:2,
+ e:"Offenmarktverkäufe ändern nur die <b>Basis</b> (B ↓, M ↓); die Verhaltensparameter cr und rr — und damit m — bleiben unberührt. Die Behauptung, cr sinke, ist falsch. ⇒ <b>c</b>."},
+{t:"geld", n:"Katalog 103", q:"China hat mehrfach das Reserve-Einlage-Verhältnis für Geschäftsbanken erhöht. Was ist eine mögliche Erklärung?",
+ o:["Die chinesische Währung soll langfristig abwerten.","China möchte den heimischen Konsum stärken.","Es soll das Geldmengenwachstum gehemmt werden, um steigende Inflation zu verhindern.","China möchte sein Bevölkerungswachstum hemmen.","China möchte seine Exporte langfristig weiter ausbauen."], a:2,
+ e:"rr ↑ ⇒ m ↓ ⇒ Geldmengenwachstum wird gebremst ⇒ <b>Inflationsbekämpfung</b> (Quantitätstheorie). ⇒ <b>c</b>."},
+{t:"geld", n:"Katalog 97", q:"Eine Reduktion des Geldangebots führt gemäß der Liquiditätspräferenztheorie ceteris paribus zu …",
+ o:["… einem Anstieg der Geldnachfrage.","… einem Rückgang des Preisniveaus.","… einem Anstieg des Nominalzinssatzes.","… einer Reduktion des Outputs.","Keine der Aussagen a) bis d) ist richtig."], a:2,
+ e:"Liquiditätspräferenztheorie = kurze Frist, P fix: M ↓ ⇒ Realkasse knapper ⇒ <b>i steigt</b>, bis die Geldnachfrage wieder passt. ⇒ <b>c</b>."},
+
+// ============ INFLATION ============
+{t:"inflation", n:"Katalog 96/134", q:"Der Nominalzins betrage 5%, die erwartete Inflationsrate 2%, die tatsächliche Inflationsrate 3%. Welche der folgenden Aussagen ist richtig?",
+ o:["Der ex-ante-Realzinssatz beträgt vier Prozent.","Der ex-post-Realzinssatz beträgt zwei Prozent.","Der ex-ante-Realzinssatz beträgt zwei Prozent.","Der ex-post-Realzinssatz beträgt fünf Prozent.","Keine der Aussagen a) bis d) ist richtig."], a:1,
+ e:"ex ante: r = i − π<sup>e</sup> = 5 − 2 = 3%. ex post: r = i − π = 5 − 3 = <b>2%</b>. ⇒ <b>b</b>."},
+{t:"inflation", n:"Katalog 109", q:"Bei einer erwarteten Inflationsrate von 5% und einem Realzins von 2% ergibt sich nach der Fisher-Gleichung ein Nominalzins von …",
+ o:["−3%","2,5%","3%","5%","7%"], a:4,
+ e:"i = r + π<sup>e</sup> = 2 + 5 = <b>7%</b>. ⇒ <b>e</b>."},
+{t:"inflation", n:"Katalog 128", q:"Wie heißt die Eins-zu-Eins-Beziehung zwischen Nominalzinssatz und (erwarteter) Inflationsrate?",
+ o:["Solow-Bedingung","Fisher-Effekt","Klassische Dichotomie","Quantitätstheorie des Geldes","Keine der Antworten a) bis d) ist richtig."], a:1,
+ e:"<b>Fisher-Effekt</b>: Steigt die (erwartete) Inflation um 1 Punkt, steigt der Nominalzins langfristig um 1 Punkt (Realzins real bestimmt). ⇒ <b>b</b>."},
+{t:"inflation", n:"Katalog 121", q:"Das Geldangebot wachse ceteris paribus jährlich um ein Prozent. Welche Aussage lässt sich mithilfe der Quantitätstheorie ableiten?",
+ o:["Die Inflationsrate steigt jährlich um ein Prozent.","Die Inflationsrate steigt jährlich um einen Prozentpunkt.","Die Inflationsrate steigt im ersten Jahr auf ein Prozent und kehrt danach auf ihr ursprüngliches Niveau zurück.","Die Inflationsrate beträgt im ersten Jahr und in den darauf folgenden Jahren ein Prozent.","Die Inflationsrate wird nicht beeinflusst."], a:3,
+ e:"π = ΔM/M (bei konstantem V und Y): Die Inflationsrate <b>beträgt dauerhaft 1%</b> — sie steigt nicht jedes Jahr weiter (das wären akzelerierende Preise). ⇒ <b>d</b>."},
+{t:"inflation", n:"Katalog 138", q:"Die Geldmenge wächst ceteris paribus jährlich um ein Prozent. Welche Aussage lässt sich mithilfe der Quantitätstheorie des Geldes ableiten?",
+ o:["Das reale BIP steigt jährlich um einen Prozentpunkt.","Die Inflationsrate steigt jährlich um einen Prozentpunkt.","Der reale Zinssatz steigt an.","Die Umlaufgeschwindigkeit des Geldes steigt jährlich um ein Prozent.","Das Preisniveau steigt jährlich um ein Prozent."], a:4,
+ e:"MV = PY mit konstantem V und Y ⇒ P wächst im Gleichschritt mit M: <b>das Preisniveau steigt jährlich um 1%</b> (die Inflationsrate ist konstant 1%, sie „steigt“ nicht jährlich um 1 Punkt). ⇒ <b>e</b>."},
+{t:"inflation", n:"Katalog 124", q:"Geldangebot M = 1.250, Preisniveau P = 2, BIP Y = 6.500, Nachfrage nach Realkasse L(Y,i) = 0,1Y − 400i. Wie hoch ist der gleichgewichtige nominale Zinssatz?",
+ o:["2,50%","3,75%","5,00%","6,25%","7,50%"], a:3,
+ e:"M/P = 625 = 0,1·6.500 − 400i = 650 − 400i ⇒ 400i = 25 ⇒ i = <b>6,25%</b>. ⇒ <b>d</b>."},
+{t:"inflation", n:"Katalog 108", q:"Die EZB strebt eine Inflationsrate nahe zwei Prozent an. Warum macht es Sinn, keine Inflationsrate von Null anzustreben?",
+ o:["Weil die Geldschöpfung der Banken die Inflationskontrolle erschwert.","Wegen Messfehlern, die zu einer Überschätzung der Inflationsrate führen.","Weil der Nominalzins immer über dem Realzins liegen sollte.","Weil ein bisschen Inflation die Steuereinnahmen erhöht.","Weil dies laut Phillips-Kurve langfristig die Arbeitslosigkeit erhöhen würde."], a:1,
+ e:"Der VPI <b>überzeichnet</b> die wahre Teuerung (Substitution, neue Güter, Qualität — Bundesbank: ~¾ Punkt). Gemessene 0% wären real bereits Deflation. e ist falsch: langfristig ist die Phillips-Kurve vertikal. ⇒ <b>b</b>."},
+{t:"inflation", n:"Katalog 130", q:"Welche der folgenden Aussagen über Inflation ist falsch?",
+ o:["Inflation bedeutet ein anhaltendes Steigen des Preisniveaus.","Die EZB verfolgt das Ziel einer Inflationsrate von Null.","Unerwartete Inflation führt zu einer Umverteilung zugunsten der Schuldner.","Höhere shoeleather costs tauchen bei erwarteter und unerwarteter Inflation auf.","Eine gemäßigte Inflation kann kurzfristig die Wirtschaft ankurbeln."], a:1,
+ e:"Die EZB strebt <b>~2%</b> an, nicht 0%. c stimmt (realer Wert der Schulden sinkt), d stimmt (Schuhsohlenkosten entstehen bei jeder Inflation). ⇒ <b>b</b>."},
+{t:"inflation", n:"Katalog 136", q:"Welches Problem ist mit einer (unerwarteten) Deflation nicht verbunden?",
+ o:["Geldpolitisches Problem: Nominalzinsen können nicht unter Null fallen.","Lohnpolitisches Problem: Arbeitnehmer kämpfen gegen eine Senkung der Nominallöhne.","Beschäftigungspolitisches Problem: Das Arbeitsangebot geht zurück.","Verteilungspolitisches Problem: Es kommt zu einer Umverteilung hin zu den Gläubigern.","Selbstverstärkungseffekt: Geld wird gehortet und Konsum aufgeschoben, da auf weiteren Preisverfall gewartet wird."], a:2,
+ e:"Nullzinsgrenze, nominale Lohnstarrheit, Umverteilung zu Gläubigern und Kaufzurückhaltung sind die klassischen Deflationsprobleme. Ein <b>Rückgang des Arbeitsangebots</b> gehört nicht dazu. ⇒ <b>c</b>."}
+];
+
+// ============ NEUE FRAGEN (Themen 6-11) — Quelle: offizieller Katalog + Rezepte, Antworten verifiziert ============
+const NEWQ = [
+// ---------- OFFENE VW (offen) ----------
+{t:"offen", n:"Katalog 58", q:"Welche der folgenden Aussagen ist <b>falsch</b>? Ein dauerhafter Leistungsbilanzüberschuss …",
+ o:["… macht ein Land zum Gläubiger am Weltkapitalmarkt.","… zeigt an, dass die Exporte größer sind als die Importe.","… zeigt stets an, dass ein Land ein guter Standort ist.","… zeigt an, dass der Weltzins über dem hypothetischen Gleichgewichtszins der geschlossenen VW liegt.","… entspricht einem Überschuss des Sparens über die Investitionen (S > I)."], a:2,
+ e:"Ein Überschuss (NX = S−I > 0) ist <b>kein</b> Standort-Gütesiegel — Exporte sind nicht „gut“, Importe nicht „schlecht“. Ein Überschuss heißt nur: das Land spart mehr, als es im Inland investiert, und legt die Differenz im Ausland an (wird Gläubiger)."},
+{t:"offen", n:"Katalog 61", q:"Welche Aussage ist <b>falsch</b>? Im Modell der kleinen offenen VW kommt es infolge einer <b>Steuersenkung</b> c. p. …",
+ o:["… zu einem Rückgang des Leistungsbilanzsaldos.","… zu einem Rückgang der Ersparnis.","… zu einem Anstieg des Konsums.","… zu einem Rückgang der Investitionen (crowding out).","… zu einem Anstieg des realen Wechselkurses."], a:3,
+ e:"Die zentrale Falle des Kapitels: In der kleinen offenen VW gibt es <b>kein crowding out</b>, weil I nur vom exogenen Weltzins r* abhängt. Eine Steuersenkung senkt S ⇒ S−I sinkt ⇒ ε steigt ⇒ NX sinkt. I bleibt unverändert."},
+{t:"offen", n:"Katalog 63", q:"Die Nettoexporte einer kleinen offenen VW seien NX(ε) = 500 − 400·ε. Der reale Wechselkurs betrage 1,5. Wie hoch sind die Nettoexporte?",
+ o:["−200","−100","0","100","200"], a:1,
+ e:"Einfach einsetzen: NX = 500 − 400·1,5 = 500 − 600 = <b>−100</b>. (Hier ist ε gegeben — es geht nur ums Einsetzen.)"},
+{t:"offen", n:"Katalog 65", q:"Die Nettoexporte seien NX(ε) = 500 − 400·ε. Es herrsche <b>Kaufkraftparität</b>. Wie hoch sind die Nettoexporte?",
+ o:["−200","−100","0","100","200"], a:3,
+ e:"Bei KKP ist der reale Wechselkurs <b>immer ε = 1</b> — egal welche Zahlen dastehen. NX = 500 − 400·1 = <b>100</b>."},
+{t:"offen", n:"Katalog 62", q:"Es herrsche Kaufkraftparität. Das inländische Preisniveau sei 1,25, das ausländische 0,5. Wie hoch ist der <b>nominale</b> Wechselkurs?",
+ o:["0,4","0,5","1","1,25","2,5"], a:0,
+ e:"Bei KKP gilt ε = e·P/P* = 1 ⇒ e = P*/P = 0,5/1,25 = <b>0,4</b>. Merke: realer WK = 1, daraus den nominalen ableiten."},
+{t:"offen", n:"Katalog 64/68", q:"Eine Regierung führt <b>Importzölle</b> ein. Wie sieht die Situation im neuen Gleichgewicht aus?",
+ o:["NX gestiegen, ε gesunken","NX gesunken, ε gesunken","NX gestiegen, ε gestiegen","NX gesunken, ε gestiegen","Keine der Antworten a)–d) ist richtig."], a:4,
+ e:"Zölle verschieben die NX-Kurve nach rechts ⇒ ε <b>steigt</b>, aber NX bleibt im GG <b>unverändert</b> (NX = S−I ist festgenagelt!). „NX steigt“ ist also falsch, „ε gestiegen“ allein steht nicht zur Wahl ⇒ <b>e)</b>. Protektionismus senkt nur das Handelsvolumen."},
+{t:"offen", n:"Katalog 67", q:"Welche Aussage ist <b>richtig</b>? Im Modell der kleinen offenen VW …",
+ o:["… führt ein Importanstieg zu einem Rückgang der Nettoexporte.","… führt ein Rückgang der Ersparnis zu einem Sinken des realen Wechselkurses.","… führt ein Rückgang der Investitionen zu einem Sinken des realen Wechselkurses.","… bringt der Zinssatz S und I ins Gleichgewicht.","… sind die Nettoauslandsinvestitionen S−I eine endogene Größe."], a:2,
+ e:"I sinkt ⇒ S−I steigt ⇒ die senkrechte S−I-Linie wandert nach rechts ⇒ ε <b>sinkt</b>. (a ist falsch, weil ein Importanstieg im GG durch ε ausgeglichen wird; d gilt nur in der geschlossenen VW; S−I ist exogen bestimmt.)"},
+// ---------- SOLOW (solow) ----------
+{t:"solow", n:"Katalog 11/14", q:"Welche der folgenden Aussagen ist <b>falsch</b>? Im Solow-Modell ist …",
+ o:["… der Pro-Kopf-Kapitalstock k eine endogene Variable.","… die Sparquote s eine exogene Variable.","… die Abschreibungsrate δ eine exogene Variable.","… das Pro-Kopf-Einkommen y eine exogene Variable.","… die Bevölkerungswachstumsrate n eine exogene Variable."], a:3,
+ e:"y wird im Modell <b>erklärt</b> (y = f(k)) — es ist also <b>endogen</b>, nicht exogen. Exogen sind die „Stellschrauben“ s, δ, n, g. Endogen sind k, y, c."},
+{t:"solow", n:"Katalog 18", q:"Im Solow-Modell mit Bevölkerungswachstum und technischem Fortschritt entspricht die Wachstumsrate des <b>Pro-Kopf-Einkommens</b> im steady state …",
+ o:["… Null.","… der Bevölkerungswachstumsrate n.","… der Rate des technischen Fortschritts g.","… n + g.","Keine der Antworten ist richtig."], a:2,
+ e:"Im steady state wächst das Pro-Kopf-Einkommen (Y/L) genau mit <b>g</b> — nie mit n und nie mit n+g. Ohne technischen Fortschritt (g=0) wächst der Pro-Kopf-Output gar nicht. Das aggregierte Y wächst mit n+g."},
+{t:"solow", n:"Katalog 16", q:"Welche Aussage ist <b>falsch</b>? Im Solow-Modell mit n und g …",
+ o:["… wächst im steady state das Pro-Kopf-Einkommen mit g.","… wächst im steady state das Gesamteinkommen mit n+g.","… wächst im steady state der goldenen Regel der Konsum pro Effizienzeinheit mit g.","… wächst im steady state das Einkommen pro Effizienzeinheit nicht mehr (0).","… wird im steady state der goldenen Regel die Sparquote realisiert, die den max. Konsum pro Effizienzeinheit liefert."], a:2,
+ e:"Größen <b>pro Effizienzeinheit</b> (k, y, c) sind im steady state <b>konstant</b> — sie wachsen mit 0, nicht mit g. Nur Pro-Kopf-Größen wachsen mit g, aggregierte mit n+g."},
+{t:"solow", n:"Katalog 21", q:"g > 0, n > 0. Welche Aussage ist <b>falsch</b>? Im steady state der goldenen Regel …",
+ o:["… gilt MPK = δ + n + g.","… wächst das Pro-Kopf-Einkommen mit der Rate n + g.","… ist der Pro-Kopf-Konsum maximal.","… gilt s·f(k_gold) = (δ+n+g)·k_gold.","… gilt c_gold = f(k_gold) − (δ+n+g)·k_gold."], a:1,
+ e:"Auch in der goldenen Regel wächst das Pro-Kopf-Einkommen mit <b>g</b>, nicht mit n+g. Die goldene Regel ändert nichts an den Wachstumsraten — nur am Niveau (max. Konsum). Bedingung: MPK = δ+n+g."},
+{t:"solow", n:"Rechnung: steady state", q:"f(k) = √k, Sparquote s = 0,3, Abschreibung δ = 0,05, Bevölkerungswachstum n = 0,05, kein techn. Fortschritt. Wie groß ist k* im steady state?",
+ o:["3","6","9","12","16"], a:2,
+ e:"steady state: s·√k = (δ+n)·k ⇒ √k* = s/(δ+n) = 0,3/0,10 = 3 ⇒ k* = 3² = <b>9</b>. (Dann y* = √9 = 3.)"},
+{t:"solow", n:"Rechnung: goldene Regel", q:"f(k) = √k, δ = 0,05, n = 0,05, g = 0. Wie groß ist der Kapitalstock der goldenen Regel k_gold?",
+ o:["10","16","25","50","100"], a:2,
+ e:"Goldene Regel: MPK = f'(k) = 0,5·k^(−0,5) = δ+n+g ⇒ 0,5/√k = 0,10 ⇒ √k = 5 ⇒ k_gold = <b>25</b>. Bei Cobb-Douglas gilt außerdem immer s_gold = α (hier 0,5)."},
+{t:"solow", n:"Wachstumsraten", q:"Solow mit n = 3 %, g = 2 %. Mit welcher Rate wächst im steady state das <b>aggregierte</b> Volkseinkommen Y?",
+ o:["0 %","2 %","3 %","5 %","6 %"], a:3,
+ e:"Aggregierte Größen (K, Y, C) wachsen im steady state mit <b>n + g = 3% + 2% = 5%</b>. Pro-Kopf mit g = 2%, pro Effizienzeinheit mit 0%."},
+// ---------- KEYNES & IS/LM (islm) ----------
+{t:"islm", n:"Rechnung: Multiplikatoren", q:"Die marginale Konsumquote betrage c = 0,75. Wie groß sind Staatsausgaben- und Steuermultiplikator?",
+ o:["4 und −4","4 und −3","3 und −4","1,33 und −0,33","10 und −9"], a:1,
+ e:"G-Multiplikator = 1/(1−c) = 1/0,25 = <b>4</b>. Steuermultiplikator = −c/(1−c) = −0,75/0,25 = <b>−3</b>. (Der Steuermultiplikator ist betragsmäßig immer um 1 kleiner.)"},
+{t:"islm", n:"Katalog 46/50", q:"Eine Erhöhung der <b>marginalen Sparquote</b> führt im Keynesianischen Kreuz …",
+ o:["… zu sinkenden Zinsen.","… zu einer Parallelverschiebung der Ausgabenkurve nach oben.","… zu einem sinkenden Gleichgewichtseinkommen.","… zu einer Drehung der Ausgabenkurve nach oben.","… zu einer Rechtsverschiebung der IS-Kurve."], a:2,
+ e:"Höhere Sparquote = kleineres c ⇒ die E(Y)-Kurve wird <b>flacher</b> (Drehung nach unten) ⇒ Gleichgewichtseinkommen Y* <b>sinkt</b> („Sparparadoxon“)."},
+{t:"islm", n:"Katalog 53", q:"Die Einführung einer staatlichen <b>Investitionszulage</b> führt im Keynesianischen Kreuz …",
+ o:["… zu sinkenden Zinsen.","… zu einer Drehung der Ausgabenkurve.","… zu sinkendem Einkommen.","… zu einer Parallelverschiebung der Ausgabenkurve nach oben.","… zu einer Rechtsverschiebung der LM-Kurve."], a:3,
+ e:"Die Investitionszulage erhöht die <b>autonomen</b> Ausgaben ⇒ die E(Y)-Gerade verschiebt sich <b>parallel nach oben</b> ⇒ Y* steigt um Zulage·Multiplikator. (Autonome Änderung = Parallelverschiebung; Änderung von c = Drehung.)"},
+{t:"islm", n:"Katalog 27", q:"Im IS/LM-Modell (kein Sonderfall) führt eine <b>Senkung der Staatsausgaben</b> …",
+ o:["… nicht zu einer Einkommensänderung, da Geldpolitik unwirksam ist.","… zu einer Rechtsverschiebung der LM-Kurve.","… zu einer Linksverschiebung der IS-Kurve.","… zu steigenden Zinsen.","… zu steigendem Einkommen."], a:2,
+ e:"Fiskalpolitik wirkt auf die <b>IS</b>-Kurve. G runter ⇒ IS nach <b>links</b> ⇒ Y sinkt und i sinkt. Merke: Fiskal = IS, Geld = LM."},
+{t:"islm", n:"Katalog 55", q:"Eine <b>steuerfinanzierte</b> Staatsausgabenerhöhung (ΔG = ΔT) führt im IS/LM-Modell …",
+ o:["… zu einer Linksverschiebung der LM-Kurve.","… zu einem Anstieg des Sozialprodukts.","… zu einer Linksverschiebung der IS-Kurve.","… zu sinkenden Zinsen.","… zu keiner Änderung von Zins und Sozialprodukt."], a:1,
+ e:"Haavelmo-Theorem: Bei ΔG = ΔT bleibt ein <b>positiver</b> Nettoeffekt (ΔY = ΔG), weil der G-Multiplikator betragsmäßig größer ist als der T-Multiplikator. IS verschiebt sich nach rechts (schwächer) ⇒ Y steigt."},
+{t:"islm", n:"Katalog 54", q:"Eine <b>Liquiditätsfalle</b> liegt vor, wenn …",
+ o:["… die Zinselastizität der Geldnachfrage Null ist.","… die LM-Kurve horizontal verläuft.","… die Einkommenselastizität der Geldnachfrage unendlich ist.","… die LM-Kurve senkrecht verläuft.","Keine der Antworten ist richtig."], a:1,
+ e:"Liquiditätsfalle = Geldnachfrage vollkommen <b>zinselastisch</b> ⇒ LM <b>horizontal</b>. Folge: Geldpolitik wirkungslos, Fiskalpolitik voll wirksam (kein crowding out, da i nicht steigt)."},
+{t:"islm", n:"Katalog 28/36", q:"In der <b>Investitionsfalle</b> führt expansive <b>Geldpolitik</b> im IS/LM-Modell …",
+ o:["… zu einer IS-Rechtsverschiebung mit steigenden Zinsen bei unverändertem Y.","… zu LM-Rechtsverschiebung bei unveränderten Zinsen und Y.","… zu einer IS-Linksverschiebung mit sinkenden Zinsen.","… zu unveränderten Zinsen und Y.","… zu einer LM-Rechtsverschiebung mit sinkenden Zinsen."], a:4,
+ e:"Investitionsfalle: I reagiert nicht auf i (IS senkrecht). Expansive Geldpolitik verschiebt LM nach rechts ⇒ <b>i sinkt</b>, aber Y bleibt unverändert (weil I zinsunelastisch ist). Geldpolitik ist hier für Y wirkungslos."},
+{t:"islm", n:"Katalog 39/48", q:"Liquiditätsfalle, c = 0,9. Welche Aussage ist im IS/LM-Modell <b>falsch</b>?",
+ o:["Erhöhung von G und T um je 100 erhöht Y um 100.","Expansive Fiskalpolitik erhöht Y.","Expansive Geldpolitik ist wirkungslos.","Eine Steuersenkung um 100 erhöht Y um 900.","Expansive Fiskalpolitik erhöht die Zinsen und bewirkt crowding out."], a:4,
+ e:"In der Liquiditätsfalle ist die LM horizontal ⇒ i <b>steigt nicht</b> ⇒ <b>kein</b> crowding out, voller Multiplikator. Aussage e) ist deshalb falsch. (Steuersenkung 100 · c/(1−c)=0,9/0,1=9 ⇒ +900 ✓.)"},
+// ---------- AS/AD (asad) ----------
+{t:"asad", n:"Katalog 32", q:"Im AS/AD-Modell kommt es infolge einer <b>Erhöhung der Staatsausgaben</b> c. p. zu …",
+ o:["… einer Linksverschiebung der AD-Kurve.","… fallenden Preisen in der langen Frist.","… einer Verschiebung der AS-Kurve nach oben in der langen Frist.","… keiner Veränderung des Einkommens in der kurzen Frist.","Keine der Aussagen a)–d) ist richtig."], a:4,
+ e:"G↑ verschiebt AD nach <b>rechts</b>: kurzfristig Y↑ (bei ~konstantem P), langfristig kehrt Y zu Ȳ zurück und nur <b>P steigt</b> (SRAS wandert hoch). Keine der Aussagen a)–d) trifft zu ⇒ <b>e)</b>."},
+{t:"asad", n:"Katalog 35/47", q:"Eine <b>Steuererhöhung</b> führt im AS/AD-Modell …",
+ o:["… kurzfristig zu einem Preisanstieg.","… kurzfristig zu steigenden Zinsen.","… kurzfristig zu einem Rückgang des Einkommens.","… langfristig zu einem Preisanstieg.","… langfristig zu einem Anstieg des Einkommens."], a:2,
+ e:"T↑ ⇒ AD nach links ⇒ kurzfristig <b>Y sinkt</b> (Preise noch starr). Langfristig kehrt Y zu Ȳ zurück, P sinkt. Die Zinsen sinken (nicht steigen)."},
+{t:"asad", n:"Katalog 37/56", q:"Wie wirkt kurzfristig eine <b>drastische Senkung der Rohölpreise</b> im AS/AD-Modell?",
+ o:["Die AS-Kurve verschiebt sich nach unten, das Preisniveau sinkt.","Die AD-Kurve verschiebt sich nach links, der Output sinkt.","Die AD-Kurve verschiebt sich nach rechts, das Preisniveau steigt.","AS nach oben und AD nach rechts.","AS nach unten und der Output sinkt."], a:0,
+ e:"Günstiger <b>Angebotsschock</b>: SRAS verschiebt sich nach <b>unten</b> ⇒ P sinkt und Y steigt. (Ölpreis ist ein Angebots-, kein Nachfragefaktor — also AS, nicht AD.)"},
+{t:"asad", n:"Katalog 38/41", q:"Welche Aussage ist <b>richtig</b>?",
+ o:["Die kurzfristige AS-Kurve verläuft vertikal.","Die langfristige AS-Kurve verläuft horizontal.","Eine horizontale AS-Kurve entspricht der keynesianischen Sichtweise.","Die AD-Kurve verläuft kurzfristig horizontal.","Die LRAS entspricht dem Preisniveau bei flexiblen Löhnen."], a:2,
+ e:"Horizontale SRAS = starre Preise = <b>keynesianische</b> Sichtweise (kurze Frist). LRAS ist <b>vertikal</b> bei Ȳ (klassisch). Die Aussagen a, b, d vertauschen genau diese Formen."},
+{t:"asad", n:"Katalog 49", q:"Welche Aussage ist <b>richtig</b>?",
+ o:["Eine Steuererhöhung erhöht im AS/AD-Modell langfristig das Einkommen.","Eine Geldmengenerhöhung erhöht im AS/AD-Modell langfristig das Einkommen.","Eine Geldmengenerhöhung erhöht laut Quantitätstheorie langfristig das Einkommen.","Eine Geldmengenerhöhung erhöht im AS/AD-Modell langfristig das Preisniveau.","Keine der Aussagen ist richtig."], a:3,
+ e:"Langfristige <b>Neutralität des Geldes</b>: M↑ erhöht langfristig nur <b>P</b>, nicht Y (Y ist durch LRAS = Ȳ festgelegt). Gilt sowohl im AS/AD-Modell als auch nach der Quantitätstheorie."},
+{t:"asad", n:"Katalog 52", q:"Die aggregierte Nachfragekurve (AD) verschiebt sich bei einer <b>Senkung des Preisniveaus</b> …",
+ o:["… lediglich nach links.","… nach links und dreht sich nach unten.","… lediglich nach rechts.","… nach rechts und dreht sich nach oben.","Keine der Antworten a)–d) ist richtig."], a:4,
+ e:"Falle: Eine Preisänderung ist eine <b>Bewegung ENTLANG</b> der AD-Kurve, keine Verschiebung! Verschoben wird AD nur durch G, T oder M. Also <b>e)</b>."},
+// ---------- PHILLIPS (phillips) ----------
+{t:"phillips", n:"Katalog 153", q:"Welche Aussage zur modernen Phillips-Kurve ist <b>falsch</b>?",
+ o:["Sie beschreibt eine negative Beziehung zwischen Inflation und Arbeitslosigkeit.","Sie lässt sich aus der aggregierten Angebotskurve herleiten.","Sie verläuft bei rationalen Erwartungen horizontal.","Ihre Lage kann durch Angebotsschocks beeinflusst werden.","Bei adaptiven Erwartungen verläuft sie fallend."], a:2,
+ e:"Bei rationalen Erwartungen gibt es keinen systematisch ausnutzbaren Trade-off — die Kurve ist dann effektiv <b>vertikal</b> (langfristig), nicht horizontal. „Horizontal“ ist die klassische Falschaussage."},
+{t:"phillips", n:"Katalog 155", q:"Welche Aussage zur modernen Phillips-Kurve ist <b>richtig</b>?",
+ o:["Arbeitslosigkeit sollte durch inflationäre Geldpolitik bekämpft werden.","Gleichzeitig hohe Arbeitslosigkeit und hohe Inflation sind unmöglich.","Die Kurve beschreibt einen stabilen kausalen Zusammenhang.","Bei rationalen Erwartungen besteht kein langfristiger Zusammenhang zwischen Arbeitslosigkeit und Inflation.","Keine der Aussagen ist richtig."], a:3,
+ e:"Langfristig (bzw. bei rationalen Erwartungen) gibt es <b>keinen</b> dauerhaften Trade-off — u kehrt zu uₙ zurück. Stagflation (hohe π UND hohe u) ist durch Angebotsschocks sehr wohl möglich; die Kurve ist kein stabiler kausaler Zusammenhang."},
+{t:"phillips", n:"Katalog 157", q:"Die <b>Lage</b> der kurzfristigen Phillips-Kurve hängt ab von …",
+ o:["… der Arbeitslosenquote.","… der erwarteten Inflationsrate.","… der Höhe der Staatsausgaben.","… der Höhe der Lohnabschlüsse.","Keine der Antworten ist richtig."], a:1,
+ e:"Die Lage verschiebt sich mit der <b>erwarteten Inflation πᵉ</b> (und mit Angebotsschocks ν). Die Arbeitslosenquote selbst ist eine Bewegung <b>auf</b> der Kurve, keine Verschiebung."},
+{t:"phillips", n:"Katalog 158", q:"Die Zentralbank betreibt restriktive Geldpolitik, um die Inflation zu senken. Was passiert laut Phillips-Kurve?",
+ o:["Kurz- und langfristig steigt u über das natürliche Niveau.","Kurz- und langfristig sinkt u unter das natürliche Niveau.","Kurzfristig sinkt u unter uₙ, langfristig pendelt es sich auf uₙ ein.","Kurzfristig steigt u über uₙ, langfristig pendelt es sich auf uₙ ein.","Kurzfristig sinkt u unter uₙ, langfristig steigt es darüber."], a:3,
+ e:"Disinflation: kurzfristig steigt u <b>über</b> uₙ (Kosten = Opferquote), langfristig kehrt u zu uₙ zurück (kein dauerhafter Trade-off). Die Inflation ist dann niedriger, u wieder natürlich."},
+{t:"phillips", n:"Katalog 151", q:"π = π₋₁ − 0,75·(u − 0,08). Aktuell herrscht zyklische Arbeitslosigkeit in Höhe der natürlichen Rate (u = 2·uₙ). Um wie viele %-Punkte steigt die Inflation, wenn man die zyklische AL <b>halbiert</b>?",
+ o:["1","2","3","4","6"], a:2,
+ e:"Zyklische Lücke = uₙ = 0,08 sinkt auf uₙ/2 = 0,04 ⇒ Δu = −0,04. Δπ = −0,75·Δu = 0,75·0,04 = 0,03 = <b>3 %-Punkte</b>. (Weniger Arbeitslosigkeit „kostet“ mehr Inflation.)"},
+{t:"phillips", n:"Katalog 152", q:"π = π₋₁ − 0,5·(u − 0,05). Zyklische Arbeitslosigkeit in Höhe von uₙ. Um wie viel steigt π bei <b>Halbierung</b> der zyklischen AL?",
+ o:["1","1,25","1,75","2","2,5"], a:1,
+ e:"Δu = −uₙ/2 = −0,025 ⇒ Δπ = 0,5·0,025 = 0,0125 = <b>1,25 %-Punkte</b>."},
+// ---------- POLITIK & GRUNDLAGEN (politik) ----------
+{t:"politik", n:"Automatische Stabilisatoren", q:"Welches ist <b>kein</b> automatischer Stabilisator?",
+ o:["Progressive Einkommensteuer","Arbeitslosenversicherung","Kurzarbeitergeld","Hunde- oder Grundsteuer","Einkommensabhängige Sozialtransfers"], a:3,
+ e:"Automatische Stabilisatoren wirken einkommens-/konjunkturabhängig <b>ohne inside lag</b>. Einkommens<i>un</i>abhängige Steuern (Hunde-, Grundsteuer) reagieren nicht auf die Konjunktur ⇒ kein Stabilisator."},
+{t:"politik", n:"Wirkungsverzögerungen", q:"Welche Aussage zu Wirkungsverzögerungen (Lags) ist <b>richtig</b>?",
+ o:["Geldpolitik hat einen langen inside lag und kurzen outside lag.","Fiskalpolitik hat einen kurzen inside lag und langen outside lag.","Geldpolitik hat einen kurzen inside lag, aber einen langen outside lag.","Automatische Stabilisatoren haben einen langen inside lag.","Lags spielen für die Stabilisierungspolitik keine Rolle."], a:2,
+ e:"Geldpolitik: schnell beschlossen (kurzer inside lag), wirkt aber langsam (langer outside lag). Fiskalpolitik umgekehrt: langer inside (Gesetzgebung), kurzer outside lag. Automatische Stabilisatoren haben <b>keinen</b> inside lag."},
+{t:"politik", n:"Restriktive Fiskalpolitik", q:"Welche Maßnahme ist <b>nicht</b> restriktiv (sondern expansiv)?",
+ o:["Mehrwertsteuer erhöhen","Subventionen streichen","Kurzarbeitergeld erhöhen","Kindergeld streichen","Personal im öffentlichen Dienst abbauen"], a:2,
+ e:"Restriktive Fiskalpolitik = G runter oder T rauf. Eine <b>Erhöhung des Kurzarbeitergelds</b> erhöht die Staatsausgaben ⇒ <b>expansiv</b>. Alle anderen senken G oder erhöhen T."},
+{t:"politik", n:"Modelle & Variablen (Kap. 1)", q:"Welche Aussage ist <b>falsch</b>?",
+ o:["Exogene Variablen werden außerhalb des Modells bestimmt.","Eine exogene Änderung führt zu einer Kurvenverschiebung.","In allen Modellen ist der Preis eine endogene Variable.","Unrealistische Annahmen machen ein Modell nicht automatisch unbrauchbar.","Eine endogene Änderung ist eine Bewegung auf der Kurve."], a:2,
+ e:"Nicht in allen Modellen ist P endogen: Im keynesianischen (kurzfristigen) Modell ist das Preisniveau <b>fix/exogen</b>. Genau deshalb ist Aussage c) falsch."},
+{t:"politik", n:"Konjunktur (Kap. 1)", q:"Welche Größe verhält sich typischerweise <b>antizyklisch</b>?",
+ o:["Konsum","Investitionen","Arbeitslosenquote","Einkommen","Arbeitszeit"], a:2,
+ e:"Konsum, Investitionen (am stärksten), Einkommen und Arbeitszeit sind <b>prozyklisch</b> (laufen mit der Konjunktur). Die <b>Arbeitslosenquote</b> ist antizyklisch — sie steigt in der Rezession."},
+{t:"politik", n:"Regeln vs. Diskretion", q:"Welche Aussage ist <b>richtig</b>?",
+ o:["Regelgebundene Politik ist immer passive Politik.","Bei regelgebundener Politik besteht das Zeitinkonsistenzproblem gerade nicht.","Unabhängige Zentralbanken haben empirisch höhere Inflation.","Diskretionäre Politik ist frei von Zeitinkonsistenz.","Das vorrangige EZB-Ziel ist ein hohes Beschäftigungsniveau."], a:1,
+ e:"Zeitinkonsistenz (Anreiz, angekündigte Politik später zu brechen) betrifft <b>diskretionäre</b> Politik; bei glaubwürdiger Regelbindung entfällt es. Regelbindung ≠ passiv. Unabhängige Zentralbanken haben <b>niedrigere</b> Inflation; EZB-Ziel = Preisniveaustabilität."}
+];
+
+/* ================= Makro-Lernkompass · Engine ================= */
+const LETTERS=["a","b","c","d","e"];
+const SECTIONS=[
+ {id:"intro",label:"Start",quiz:false},
+ {id:"vgr",label:"1 · VGR & BIP"},
+ {id:"preis",label:"2 · Preisindizes"},
+ {id:"arbeit",label:"3 · Arbeitsmarkt"},
+ {id:"geld",label:"4 · Geld"},
+ {id:"inflation",label:"5 · Inflation & Zins"},
+ {id:"offen",label:"6 · Offene VW"},
+ {id:"solow",label:"7 · Solow"},
+ {id:"islm",label:"8 · Keynes & IS/LM"},
+ {id:"asad",label:"9 · AS/AD"},
+ {id:"phillips",label:"10 · Phillips"},
+ {id:"politik",label:"11 · Politik"},
+ {id:"offene",label:"12 · Offene Aufgaben",quiz:false},
+ {id:"formeln",label:"Formeln",quiz:false},
+ {id:"exam",label:"Prüfungssimulation",quiz:false}
+];
+// Themen für die Übersichtskarte (Gruppen = Mankiw-Blöcke)
+const MAP=[
+ {g:"I · Grundlagen", color:"#185fa5", topics:["vgr","preis","arbeit"]},
+ {g:"II · Lange Frist", color:"#0f6e56", topics:["geld","inflation","offen","solow"]},
+ {g:"III · Kurze Frist", color:"#8a530c", topics:["islm","asad","phillips"]},
+ {g:"IV · Politik", color:"#7a3b8a", topics:["politik"]}
+];
+const TLABEL={vgr:"VGR & BIP",preis:"Preisindizes",arbeit:"Prod.funktion & Arbeitsmarkt",geld:"Geld & Geldpolitik",inflation:"Inflation & Fisher",offen:"Kleine offene VW",solow:"Solow-Wachstum",islm:"Keynes & IS/LM",asad:"AS/AD",phillips:"Phillips-Kurve",politik:"Stabilisierungspolitik"};
+const TCHAP={vgr:"Kap. 2",preis:"Kap. 2",arbeit:"Kap. 3+7",geld:"Kap. 4",inflation:"Kap. 4",offen:"Kap. 5",solow:"Kap. 6",islm:"Kap. 8",asad:"Kap. 9",phillips:"Kap. 9",politik:"Kap. 1+10"};
+// Klausurgewichtung (relative Häufigkeit für die Simulation)
+const WEIGHT={vgr:3,preis:1.5,arbeit:2,geld:3,inflation:2,offen:3,solow:3,islm:3,asad:1.5,phillips:1.5,politik:1.5};
+
+/* ---- Fragenbank: reuse (DATA) + neue (NEWQ), ctx auflösen ---- */
+const CTXMAP={CTX1:typeof CTX1!=="undefined"?CTX1:"",CTX4:typeof CTX4!=="undefined"?CTX4:"",CTX8:typeof CTX8!=="undefined"?CTX8:""};
+let QBANK=[];
+(DATA||[]).concat(NEWQ||[]).forEach(q=>{
+  let ctx=q.ctx||null;
+  QBANK.push({t:q.t,n:q.n,ctx:ctx,q:q.q,o:q.o,a:q.a,e:q.e});
+});
+QBANK.forEach((q,i)=>{q.id=q.t+"#"+i;});
+const BYTOPIC={}; QBANK.forEach(q=>{(BYTOPIC[q.t]=BYTOPIC[q.t]||[]).push(q);});
+
+/* ---- Progress (localStorage) ---- */
+const LS_KEY="makro_lernkompass_v1";
+let PROG=JSON.parse(localStorage.getItem(LS_KEY)||"{}"); // {qid: true/false}
+function save(){localStorage.setItem(LS_KEY,JSON.stringify(PROG));}
+function topicStats(t){
+  const qs=BYTOPIC[t]||[]; let ans=0,cor=0;
+  qs.forEach(q=>{if(q.id in PROG){ans++; if(PROG[q.id])cor++;}});
+  return {total:qs.length,answered:ans,correct:cor,pct:qs.length?cor/qs.length:0};
+}
+function overall(){
+  let tot=0,cor=0; Object.keys(BYTOPIC).forEach(t=>{const s=topicStats(t);tot+=s.total;cor+=s.correct;});
+  return {total:tot,correct:cor,pct:tot?cor/tot:0};
+}
+
+/* ---- Navigation ---- */
+const navin=document.getElementById("navin");
+SECTIONS.forEach(s=>{
+  const b=document.createElement("button"); b.dataset.sec=s.id;
+  b.innerHTML=(s.quiz===false?"":'<span class="dot" id="dot-'+s.id+'"></span>')+s.label;
+  b.onclick=()=>show(s.id);
+  navin.appendChild(b);
+});
+function show(id){
+  document.querySelectorAll("section.topic").forEach(x=>x.classList.toggle("active",x.id==="sec-"+id));
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.sec===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateDots(){
+  Object.keys(BYTOPIC).forEach(t=>{
+    const d=document.getElementById("dot-"+t); if(!d)return;
+    const s=topicStats(t); d.className="dot"+(s.correct===s.total&&s.total?" full":(s.answered?" part":""));
+  });
+}
+
+/* ---- Hero-Übersichtskarte (SVG + Ringe) ---- */
+function ring(pct,size,col){
+  const r=(size-6)/2, c=2*Math.PI*r, off=c*(1-pct);
+  return '<svg class="ring" width="'+size+'" height="'+size+'" viewBox="0 0 '+size+' '+size+'">'
+    +'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="#e4e2db" stroke-width="4"/>'
+    +'<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+off+'" transform="rotate(-90 '+size/2+' '+size/2+')"/>'
+    +'<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="'+(size*0.30)+'" font-weight="700" fill="#63625d">'+Math.round(pct*100)+'</text></svg>';
+}
+function buildMap(){
+  const wrap=document.getElementById("mapwrap");
+  const colW=250, gap=8, headH=40, nodeH=52, nodeGap=10;
+  const maxN=Math.max(...MAP.map(m=>m.topics.length));
+  const H=headH+18+maxN*(nodeH+nodeGap)+10;
+  const W=MAP.length*colW+(MAP.length-1)*gap;
+  let s='<svg class="map" viewBox="0 0 '+W+' '+H+'" role="img">';
+  MAP.forEach((m,ci)=>{
+    const x=ci*(colW+gap);
+    s+='<rect x="'+x+'" y="0" width="'+colW+'" height="'+H+'" rx="12" fill="'+m.color+'0d" stroke="'+m.color+'33"/>';
+    s+='<text x="'+(x+16)+'" y="26" font-size="15" font-weight="700" fill="'+m.color+'">'+m.g+'</text>';
+    if(ci<MAP.length-1){s+='<text x="'+(x+colW+gap/2-3)+'" y="'+(H/2)+'" font-size="20" fill="#b9b7af" text-anchor="middle">›</text>';}
+    m.topics.forEach((t,ni)=>{
+      const ny=headH+18+ni*(nodeH+nodeGap);
+      s+='<g class="mapnode" data-t="'+t+'" style="cursor:pointer">'
+        +'<rect x="'+(x+12)+'" y="'+ny+'" width="'+(colW-24)+'" height="'+nodeH+'" rx="9" fill="#fff" stroke="'+m.color+'44"/>'
+        +'<text x="'+(x+24)+'" y="'+(ny+22)+'" font-size="13.5" font-weight="640" fill="#1a1a18">'+TLABEL[t]+'</text>'
+        +'<text x="'+(x+24)+'" y="'+(ny+39)+'" font-size="11" fill="#8a8880">'+TCHAP[t]+'</text>'
+        +'<g id="mring-'+t+'" transform="translate('+(x+colW-52)+','+(ny+nodeH/2-16)+')"></g>'
+        +'</g>';
+    });
+  });
+  s+='</svg>';
+  wrap.innerHTML=s;
+  wrap.querySelectorAll(".mapnode").forEach(g=>g.addEventListener("click",()=>show(g.dataset.t)));
+  refreshMap();
+}
+function refreshMap(){
+  MAP.forEach(m=>m.topics.forEach(t=>{
+    const g=document.getElementById("mring-"+t); if(!g)return;
+    const s=topicStats(t); g.innerHTML=ring(s.pct,32,m.color);
+  }));
+  // dashboard cards
+  const dash=document.getElementById("dash");
+  if(dash){
+    let h="";
+    Object.keys(TLABEL).forEach(t=>{
+      const s=topicStats(t); const col=(MAP.find(m=>m.topics.includes(t))||{}).color||"#185fa5";
+      h+='<div class="dcard" data-t="'+t+'"><div class="dh"><div><div class="dt">'+TLABEL[t]+'</div>'
+        +'<div class="dm">'+s.correct+'/'+s.total+' richtig</div></div>'+ring(s.pct,40,col)+'</div></div>';
+    });
+    dash.innerHTML=h;
+    dash.querySelectorAll(".dcard").forEach(c=>c.addEventListener("click",()=>show(c.dataset.t)));
+  }
+}
+
+/* ---- Globale Fortschrittsanzeige ---- */
+function refreshGlobal(){
+  const o=overall();
+  document.getElementById("gpfill").style.width=(o.pct*100)+"%";
+  document.getElementById("gpnum").textContent=o.correct+" / "+o.total;
+  document.getElementById("gppct").textContent=Math.round(o.pct*100)+"%";
+}
+function refreshAll(){updateDots();refreshMap();refreshGlobal();}
+
+/* ---- Quiz-Rendering ---- */
+function optionRow(q,idx,onPick){
+  return q.o.map((opt,i)=>'<button data-i="'+i+'"><span class="L">'+LETTERS[i]+')</span><span>'+opt+'</span></button>').join("");
+}
+function renderQuestion(q,container,examMode){
+  const div=document.createElement("div"); div.className="quiz";
+  let inner='<div class="qn">'+q.n+'</div>';
+  if(q.ctx) inner+='<div class="ctx">'+q.ctx+'</div>';
+  inner+='<div class="q">'+q.q+'</div><div class="opts">'+optionRow(q)+'</div>'
+       +'<div class="exp"><span class="lbl">Lösung:</span>'+q.e+'</div>';
+  div.innerHTML=inner;
+  const opts=div.querySelector(".opts"), exp=div.querySelector(".exp");
+  const btns=[...opts.querySelectorAll("button")];
+  let done=false;
+  btns.forEach(b=>b.addEventListener("click",()=>{
+    if(done)return; done=true;
+    const pick=+b.dataset.i, correct=q.a;
+    btns.forEach((x,i)=>{x.disabled=true; if(i===correct)x.classList.add("right"); if(i===pick&&pick!==correct)x.classList.add("wrong");});
+    exp.classList.add("show");
+    if(!examMode){ PROG[q.id]=(pick===correct); save(); refreshAll(); updateTopicScore(q.t); }
+    if(examMode) examMode.record(pick===correct);
+  }));
+  container.appendChild(div);
+  return {reset:()=>{done=false;}};
+}
+function updateTopicScore(t){
+  const el=document.getElementById("qscore-"+t); if(!el)return;
+  const s=topicStats(t); el.textContent=s.correct+" / "+s.total+" richtig";
+}
+function buildQuizzes(){
+  document.querySelectorAll(".quiz-slot").forEach(slot=>{
+    const t=slot.dataset.topic; const qs=BYTOPIC[t]||[];
+    const head=document.createElement("div"); head.className="quizhead";
+    head.innerHTML='<h3 style="border:none;margin:0;padding:0">Übungsfragen ('+qs.length+')</h3>'
+      +'<span class="qscore" id="qscore-'+t+'"></span>';
+    slot.appendChild(head);
+    qs.forEach(q=>renderQuestion(q,slot,null));
+    updateTopicScore(t);
+  });
+}
+
+/* ---- Reset ---- */
+document.getElementById("btn-reset").addEventListener("click",()=>{
+  if(confirm("Gesamten Lernfortschritt zurücksetzen?")){PROG={};save();
+    document.querySelectorAll(".quiz").forEach(q=>{
+      q.querySelectorAll(".opts button").forEach(b=>{b.disabled=false;b.classList.remove("right","wrong");});
+      q.querySelector(".exp").classList.remove("show");
+    });
+    refreshAll(); Object.keys(BYTOPIC).forEach(updateTopicScore);
+  }
+});
+
+/* ================= Prüfungssimulation ================= */
+function weightedPick(nWanted){
+  // ziehe themengewichtet ohne Doppelung
+  let pool=[]; Object.keys(BYTOPIC).forEach(t=>{const w=WEIGHT[t]||1; BYTOPIC[t].forEach(q=>pool.push({q,w}));});
+  // gewichtetes Sampling ohne Zurücklegen
+  const chosen=[]; const used=new Set();
+  while(chosen.length<nWanted && chosen.length<pool.length){
+    let avail=pool.filter(p=>!used.has(p.q.id));
+    let tot=avail.reduce((a,p)=>a+p.w,0), r=Math.random()*tot, acc=0, sel=avail[0];
+    for(const p of avail){acc+=p.w; if(r<=acc){sel=p;break;}}
+    used.add(sel.q.id); chosen.push(sel.q);
+  }
+  return chosen;
+}
+let examState=null;
+document.getElementById("btn-exam-start").addEventListener("click",startExam);
+function startExam(){
+  const qs=weightedPick(20);
+  examState={qs,idx:0,correct:0};
+  const area=document.getElementById("examarea");
+  document.getElementById("examstart").style.display="none";
+  area.innerHTML='<div class="exam-prog"><span id="ex-count">Frage 1 / 20</span><div class="bar"><span id="ex-bar"></span></div><span id="ex-live"></span></div><div id="ex-q"></div>';
+  showExamQ();
+}
+function showExamQ(){
+  const {qs,idx}=examState;
+  document.getElementById("ex-count").textContent="Frage "+(idx+1)+" / "+qs.length;
+  document.getElementById("ex-bar").style.width=((idx)/qs.length*100)+"%";
+  document.getElementById("ex-live").textContent=examState.correct+" richtig";
+  const box=document.getElementById("ex-q"); box.innerHTML="";
+  const q=qs[idx];
+  renderQuestion(q,box,{record:(ok)=>{
+    if(ok)examState.correct++;
+    document.getElementById("ex-live").textContent=examState.correct+" richtig";
+    const nav=document.createElement("div"); nav.style.margin="12px 0";
+    nav.innerHTML='<button class="big-btn" id="ex-next">'+(idx+1<qs.length?"Nächste Frage →":"Ergebnis anzeigen")+'</button>';
+    box.appendChild(nav);
+    document.getElementById("ex-next").addEventListener("click",()=>{
+      examState.idx++; if(examState.idx<qs.length)showExamQ(); else showExamResult();
+    });
+  }});
+}
+function grade(pct){ // grobe FAU-Orientierung (nur MC-Teil)
+  if(pct>=0.95)return"1,0"; if(pct>=0.90)return"1,3"; if(pct>=0.85)return"1,7";
+  if(pct>=0.80)return"2,0"; if(pct>=0.75)return"2,3"; if(pct>=0.70)return"2,7";
+  if(pct>=0.65)return"3,0"; if(pct>=0.60)return"3,3"; if(pct>=0.55)return"3,7";
+  if(pct>=0.50)return"4,0"; return"5,0";
+}
+function showExamResult(){
+  const {qs,correct}=examState, pct=correct/qs.length, g=grade(pct);
+  document.getElementById("examarea").innerHTML=
+    '<div class="result"><div class="sc">'+correct+' von '+qs.length+' richtig ('+Math.round(pct*100)+' %)</div>'
+    +'<div class="grade" style="color:'+(pct>=0.5?"var(--good)":"var(--bad)")+'">'+g+'</div>'
+    +'<div class="sc">grobe Notenorientierung (nur MC-Teil)</div>'
+    +'<p style="margin:16px 0 0"><button class="big-btn" id="ex-again">Neue Simulation</button></p></div>';
+  document.getElementById("ex-again").addEventListener("click",()=>{
+    document.getElementById("examstart").style.display="block";
+    document.getElementById("examarea").innerHTML=""; window.scrollTo({top:0,behavior:"smooth"});
+  });
+}
+
+/* ================= Interaktive Diagramme ================= */
+const SVGNS="http://www.w3.org/2000/svg";
+function E(tag,attr,txt){const e=document.createElementNS(SVGNS,tag);for(const k in attr)e.setAttribute(k,attr[k]);if(txt!=null)e.textContent=txt;return e;}
+// Rahmen mit Achsen; gibt {svg, px(x), py(y), W,H,plot} zurück
+function frame(xlab,ylab,xmax,ymax,opts){
+  opts=opts||{}; const W=560,H=340,m={l:52,r:20,t:18,b:42};
+  const pw=W-m.l-m.r, ph=H-m.t-m.b;
+  const svg=E("svg",{viewBox:"0 0 "+W+" "+H});
+  const px=x=>m.l+(x/xmax)*pw, py=y=>m.t+ph-(y/ymax)*ph;
+  // axes
+  svg.appendChild(E("line",{x1:m.l,y1:m.t,x2:m.l,y2:m.t+ph,stroke:"#9a988f","stroke-width":1.4}));
+  svg.appendChild(E("line",{x1:m.l,y1:m.t+ph,x2:m.l+pw,y2:m.t+ph,stroke:"#9a988f","stroke-width":1.4}));
+  svg.appendChild(E("text",{x:m.l+pw,y:m.t+ph+30,"text-anchor":"end","font-size":13,fill:"#63625d","font-style":"italic"},xlab));
+  svg.appendChild(E("text",{x:m.l-8,y:m.t+2,"text-anchor":"end","font-size":13,fill:"#63625d","font-style":"italic"},ylab));
+  return {svg,px,py,m,pw,ph,W,H};
+}
+function path(f,fn,xmax,col,dash){
+  let d="",n=60;
+  for(let i=0;i<=n;i++){const x=xmax*i/n,y=fn(x); if(y==null||!isFinite(y))continue; d+=(d?"L":"M")+f.px(x).toFixed(1)+" "+f.py(y).toFixed(1)+" ";}
+  return E("path",{d,fill:"none",stroke:col,"stroke-width":2.4,class:"dline",...(dash?{"stroke-dasharray":"6 5"}:{})});
+}
+function vline(f,x,y0,y1,col,dash){return E("line",{x1:f.px(x),y1:f.py(y0),x2:f.px(x),y2:f.py(y1),stroke:col,"stroke-width":2.4,class:"dline",...(dash?{"stroke-dasharray":"6 5"}:{})});}
+function dot(f,x,y,col){return E("circle",{cx:f.px(x),cy:f.py(y),r:5,fill:col,class:"dpt"});}
+function lbl(f,x,y,txt,col,anchor){return E("text",{x:f.px(x),y:f.py(y),"font-size":12.5,fill:col||"#1a1a18","font-weight":600,"text-anchor":anchor||"start"},txt);}
+function mountCtrls(host){const c=document.createElement("div");c.className="ctrls";host.appendChild(c);return c;}
+function readout(host){const r=document.createElement("div");r.className="readout";host.appendChild(r);return r;}
+
+/* ---- SOLOW ---- */
+function diagSolow(host){
+  host.innerHTML='<h4>Interaktiv: Solow-Diagramm</h4><p style="font-size:13px;color:var(--ink2);margin:0 0 4px">Schieber verändern Sparquote und (δ+n+g). Der steady state ist der Schnittpunkt von s·√k und (δ+n+g)·k.</p>';
+  const svgHost=document.createElement("div");host.appendChild(svgHost);
+  const c=mountCtrls(host), ro=readout(host);
+  let s=0.3, dng=0.1;
+  c.innerHTML='<label>Sparquote s: <input type="range" id="s-s" min="0.1" max="0.5" step="0.02" value="0.3"> <b id="s-sv">0,30</b></label>'
+    +'<label>δ+n+g: <input type="range" id="s-d" min="0.04" max="0.2" step="0.01" value="0.1"> <b id="s-dv">0,10</b></label>';
+  function draw(){
+    const kmax=Math.max(9, Math.pow(s/dng,2)*1.6), ymax=Math.max(3.2, Math.sqrt(kmax)*1.05);
+    const f=frame("k (Kapital pro Kopf)","y, Investitionen",kmax,ymax);
+    f.svg.appendChild(path(f,x=>Math.sqrt(x),kmax,"#185fa5")); // f(k)=√k
+    f.svg.appendChild(path(f,x=>s*Math.sqrt(x),kmax,"#2b7fd0")); // s·f(k)
+    f.svg.appendChild(path(f,x=>dng*x,kmax,"#b23636")); // break-even
+    const ks=Math.pow(s/dng,2), ys=Math.sqrt(ks);
+    f.svg.appendChild(vline(f,ks,0,ys,"#8a8880",true));
+    f.svg.appendChild(dot(f,ks,s*ys,"#0f6e56"));
+    f.svg.appendChild(lbl(f,kmax*0.62,Math.sqrt(kmax*0.62)+0.12,"f(k)=√k","#185fa5"));
+    f.svg.appendChild(lbl(f,kmax*0.72,s*Math.sqrt(kmax*0.72)+0.12,"s·f(k)","#2b7fd0"));
+    f.svg.appendChild(lbl(f,kmax*0.82,dng*kmax*0.82+0.12,"(δ+n+g)k","#b23636","end"));
+    f.svg.appendChild(lbl(f,ks,-0.15,"k*","#0f6e56","middle"));
+    svgHost.innerHTML="";svgHost.appendChild(f.svg);
+    ro.innerHTML='steady state: √k* = s/(δ+n+g) = '+(s/dng).toFixed(2)+' ⇒ <b>k* = '+ks.toFixed(2)+'</b>, y* = √k* = <b>'+ys.toFixed(2)+'</b>, Konsum c* = (1−s)·y* = <b>'+((1-s)*ys).toFixed(2)+'</b>';
+  }
+  c.querySelector("#s-s").addEventListener("input",e=>{s=+e.target.value;c.querySelector("#s-sv").textContent=s.toFixed(2).replace(".",",");draw();});
+  c.querySelector("#s-d").addEventListener("input",e=>{dng=+e.target.value;c.querySelector("#s-dv").textContent=dng.toFixed(2).replace(".",",");draw();});
+  draw();
+}
+
+/* ---- OFFENE VW ---- */
+function diagOffen(host){
+  host.innerHTML='<h4>Interaktiv: Kleine offene Volkswirtschaft</h4><p style="font-size:13px;color:var(--ink2);margin:0 0 4px">Senkrechte S−I-Linie (unabhängig von ε) trifft fallende NX(ε). Wähle einen Schock — beobachte, was mit ε und NX passiert.</p>';
+  const svgHost=document.createElement("div");host.appendChild(svgHost);
+  const c=mountCtrls(host), ro=readout(host);
+  // Basis: S−I = 50 (Menge), NX(ε)=150-100ε  ⇒ ε*: 150-100ε=50 ⇒ ε=1
+  let base={SI:50, nxA:150, nxB:100}, shift={SI:0,nx:0}, label="Ausgangslage";
+  const btns=[["Ausgangslage",()=>{shift={SI:0,nx:0};label="Ausgangslage";}],
+    ["G↑ / T↓ (S↓)",()=>{shift={SI:-40,nx:0};label="Expansive Fiskalpolitik: S−I ← ";}],
+    ["Sparen ↑",()=>{shift={SI:+40,nx:0};label="Konsumzurückhaltung: S−I → ";}],
+    ["Investition ↑",()=>{shift={SI:-40,nx:0};label="Investitionszulage: S−I ← ";}],
+    ["Importzoll",()=>{shift={SI:0,nx:+60};label="Zoll: NX-Kurve → ";}]];
+  btns.forEach((b,i)=>{const bt=document.createElement("button");bt.textContent=b[0];if(i===0)bt.classList.add("on");
+    bt.onclick=()=>{c.querySelectorAll("button").forEach(x=>x.classList.remove("on"));bt.classList.add("on");b[1]();draw();};c.appendChild(bt);});
+  function draw(){
+    const xmax=260, ymax=2.2;
+    const f=frame("NX, S−I","ε (realer Wechselkurs)",xmax,ymax);
+    const SI0=base.SI, SI1=base.SI+shift.SI;
+    const nxA1=base.nxA+shift.nx;
+    const nxFn=(a)=>(eps)=>a-base.nxB*eps; // ε as fn? we plot ε on y: invert. We'll draw NX curve param by eps
+    // draw NX curves as function eps->x: x = a - b*eps ; but axes x=quantity,y=eps => for each eps compute x
+    function nxPath(a,col,dash){let d="";for(let i=0;i<=40;i++){const eps=ymax*i/40;const x=a-base.nxB*eps;if(x<0||x>xmax)continue;d+=(d?"L":"M")+f.px(x).toFixed(1)+" "+f.py(eps).toFixed(1)+" ";}return E("path",{d,fill:"none",stroke:col,"stroke-width":2.4,class:"dline",...(dash?{"stroke-dasharray":"6 5"}:{})});}
+    // original (faded) if shifted
+    const moved=(shift.SI!==0||shift.nx!==0);
+    if(moved){f.svg.appendChild(vline(f,SI0,0,ymax,"#c9c7bf"));f.svg.appendChild(nxPath(base.nxA,"#c9c7bf",true));}
+    f.svg.appendChild(vline(f,SI1,0,ymax,"#0f6e56"));
+    f.svg.appendChild(nxPath(nxA1,"#185fa5"));
+    const eps1=(nxA1-SI1)/base.nxB; // intersection
+    if(eps1>=0&&eps1<=ymax){f.svg.appendChild(E("line",{x1:f.px(SI1),y1:f.py(eps1),x2:f.px(0),y2:f.py(eps1),stroke:"#8a8880","stroke-width":1,"stroke-dasharray":"4 4"}));f.svg.appendChild(dot(f,SI1,eps1,"#b23636"));f.svg.appendChild(lbl(f,SI1+6,eps1+0.12,moved?"B":"A","#b23636"));}
+    f.svg.appendChild(lbl(f,SI1+4,ymax*0.96,"S−I","#0f6e56"));
+    f.svg.appendChild(lbl(f,nxA1-base.nxB*0.4-6,0.42,"NX(ε)","#185fa5","end"));
+    svgHost.innerHTML="";svgHost.appendChild(f.svg);
+    const nxVal=SI1; // im GG ist NX = S−I
+    ro.innerHTML='<b>'+label+'</b><br>Neues ε ≈ <b>'+eps1.toFixed(2)+'</b> · NX im GG = S−I = <b>'+nxVal+'</b>'
+      +(shift.nx!==0?' &nbsp;→ Handelsschock: ε steigt, aber <b>NX unverändert</b> (=50)! Nur das Handelsvolumen sinkt.':(shift.SI!==0?' &nbsp;→ S oder I hat sich geändert ⇒ NX ändert sich mit.':''));
+  }
+  draw();
+}
+
+/* ---- IS/LM ---- */
+function diagISLM(host){
+  host.innerHTML='<h4>Interaktiv: IS/LM-Modell</h4><p style="font-size:13px;color:var(--ink2);margin:0 0 4px">Fiskalpolitik verschiebt IS, Geldpolitik verschiebt LM. Beobachte Y und i.</p>';
+  const svgHost=document.createElement("div");host.appendChild(svgHost);
+  const c=mountCtrls(host), ro=readout(host);
+  let isS=0, lmS=0, label="Ausgangslage";
+  const btns=[["Ausgangslage",()=>{isS=0;lmS=0;label="Ausgangslage";}],
+    ["Fiskal expansiv (G↑/T↓)",()=>{isS=+40;lmS=0;label="IS → : Y↑, i↑ (crowding out dämpft)";}],
+    ["Fiskal restriktiv",()=>{isS=-40;lmS=0;label="IS ← : Y↓, i↓";}],
+    ["Geld expansiv (M↑)",()=>{isS=0;lmS=+40;label="LM → : Y↑, i↓";}],
+    ["Geld restriktiv (M↓ / rr↑)",()=>{isS=0;lmS=-40;label="LM ← : Y↓, i↑";}]];
+  btns.forEach((b,i)=>{const bt=document.createElement("button");bt.textContent=b[0];if(i===0)bt.classList.add("on");
+    bt.onclick=()=>{c.querySelectorAll("button").forEach(x=>x.classList.remove("on"));bt.classList.add("on");b[1]();draw();};c.appendChild(bt);});
+  function draw(){
+    const xmax=600,ymax=10;
+    const f=frame("Y (Einkommen)","i (Zins)",xmax,ymax);
+    // IS: i = 9 - 0.02*(Y - isS)  ; LM: i = 0.02*(Y - lmS) -3
+    const IS=(s)=>Y=>9-0.02*(Y-s), LM=(s)=>Y=>0.02*(Y-s)-3;
+    const moved=(isS||lmS);
+    if(moved){f.svg.appendChild(path(f,IS(0),xmax,"#c9c7bf",true));f.svg.appendChild(path(f,LM(0),xmax,"#c9c7bf",true));}
+    f.svg.appendChild(path(f,IS(isS),xmax,"#185fa5"));
+    f.svg.appendChild(path(f,LM(lmS),xmax,"#b23636"));
+    // intersection: 9-0.02(Y-isS)=0.02(Y-lmS)-3 => 12+0.02isS+... solve
+    const Ystar=(12+0.02*isS+0.02*lmS)/0.04, istar=IS(isS)(Ystar);
+    f.svg.appendChild(E("line",{x1:f.px(Ystar),y1:f.py(istar),x2:f.px(Ystar),y2:f.py(0),stroke:"#8a8880","stroke-width":1,"stroke-dasharray":"4 4"}));
+    f.svg.appendChild(E("line",{x1:f.px(Ystar),y1:f.py(istar),x2:f.px(0),y2:f.py(istar),stroke:"#8a8880","stroke-width":1,"stroke-dasharray":"4 4"}));
+    f.svg.appendChild(dot(f,Ystar,istar,"#0f6e56"));
+    f.svg.appendChild(lbl(f,xmax*0.9,IS(isS)(xmax*0.9)+0.3,"IS","#185fa5","end"));
+    f.svg.appendChild(lbl(f,xmax*0.9,LM(lmS)(xmax*0.9)+0.3,"LM","#b23636","end"));
+    svgHost.innerHTML="";svgHost.appendChild(f.svg);
+    ro.innerHTML='<b>'+label+'</b><br>Gleichgewicht: Y ≈ <b>'+Math.round(Ystar)+'</b>, i ≈ <b>'+istar.toFixed(1)+' %</b>';
+  }
+  draw();
+}
+
+/* ---- AS/AD ---- */
+function diagASAD(host){
+  host.innerHTML='<h4>Interaktiv: AS/AD-Modell</h4><p style="font-size:13px;color:var(--ink2);margin:0 0 4px">SRAS horizontal (starre Preise), LRAS vertikal bei Ȳ. Schau dir kurze vs. lange Frist an.</p>';
+  const svgHost=document.createElement("div");host.appendChild(svgHost);
+  const c=mountCtrls(host), ro=readout(host);
+  let mode="base";
+  const btns=[["Ausgangslage",()=>mode="base"],["AD → (G↑/M↑)",()=>mode="adr"],["AD ← (T↑)",()=>mode="adl"],["Angebotsschock (Öl↑)",()=>mode="supply"]];
+  btns.forEach((b,i)=>{const bt=document.createElement("button");bt.textContent=b[0];if(i===0)bt.classList.add("on");
+    bt.onclick=()=>{c.querySelectorAll("button").forEach(x=>x.classList.remove("on"));bt.classList.add("on");b[1]();draw();};c.appendChild(bt);});
+  function draw(){
+    const xmax=600,ymax=4;
+    const f=frame("Y (Output)","P (Preisniveau)",xmax,ymax);
+    const Ybar=300, P0=2;
+    f.svg.appendChild(vline(f,Ybar,0,ymax,"#7a3b8a")); // LRAS
+    f.svg.appendChild(lbl(f,Ybar,ymax+0.02,"LRAS (Ȳ)","#7a3b8a","middle"));
+    // AD downward: P = a - 0.005*Y
+    let adA=3.5, srasP=P0, Yshort=Ybar, note="";
+    if(mode==="adr"){adA=4.5;note="kurzfr.: Y↑ über Ȳ, P ~gleich · langfr.: SRAS↑ ⇒ Y zurück auf Ȳ, nur P↑";}
+    if(mode==="adl"){adA=2.5;note="kurzfr.: Y↓ unter Ȳ, P ~gleich · langfr.: Y zurück auf Ȳ, P↓";}
+    if(mode==="supply"){srasP=2.7;note="ungünstiger Angebotsschock: SRAS↑ ⇒ P↑, Y↓ (Stagflation) · langfr.: zurück zu Ȳ";}
+    if(mode==="base"){note="Ausgangs-GG: AD ∩ SRAS ∩ LRAS im Punkt A.";}
+    const AD=Y=>adA-0.005*Y;
+    // SRAS horizontal at srasP
+    f.svg.appendChild(E("line",{x1:f.px(0),y1:f.py(srasP),x2:f.px(xmax),y2:f.py(srasP),stroke:"#8a530c","stroke-width":2.4,class:"dline"}));
+    f.svg.appendChild(lbl(f,xmax*0.06,srasP+0.13,"SRAS","#8a530c"));
+    if(mode!=="base"){f.svg.appendChild(path(f,Y=>3.5-0.005*Y,xmax,"#c9c7bf",true));}
+    f.svg.appendChild(path(f,AD,xmax,"#185fa5"));
+    f.svg.appendChild(lbl(f,xmax*0.86,AD(xmax*0.86)+0.14,"AD","#185fa5","end"));
+    // short run eq: AD ∩ SRAS  => srasP=adA-0.005Y => Y
+    const Yeq=(adA-srasP)/0.005;
+    f.svg.appendChild(dot(f,Math.max(0,Math.min(xmax,Yeq)),srasP,"#b23636"));
+    f.svg.appendChild(lbl(f,Yeq+8,srasP+0.2,"A/B","#b23636"));
+    svgHost.innerHTML="";svgHost.appendChild(f.svg);
+    ro.innerHTML='<b>'+note+'</b><br>kurzfristiges GG: Y ≈ <b>'+Math.round(Yeq)+'</b> (Ȳ = 300), P = <b>'+srasP.toFixed(1)+'</b>';
+  }
+  draw();
+}
+
+/* ---- PHILLIPS ---- */
+function diagPhillips(host){
+  host.innerHTML='<h4>Interaktiv: Phillips-Kurve</h4><p style="font-size:13px;color:var(--ink2);margin:0 0 4px">π = πᵉ − β(u − uₙ) + ν. Schiebe die erwartete Inflation πᵉ — die kurzfristige Kurve wandert; die Langfristkurve bleibt vertikal bei uₙ.</p>';
+  const svgHost=document.createElement("div");host.appendChild(svgHost);
+  const c=mountCtrls(host), ro=readout(host);
+  let pe=2, nu=0, un=5, beta=0.5;
+  c.innerHTML='<label>erwartete Inflation πᵉ: <input type="range" id="p-pe" min="0" max="6" step="0.5" value="2"> <b id="p-pev">2,0 %</b></label>'
+    +'<label><input type="checkbox" id="p-nu"> Angebotsschock ν (+2)</label>';
+  function draw(){
+    const xmax=12,ymax=10;
+    const f=frame("u (Arbeitslosenquote, %)","π (Inflation, %)",xmax,ymax);
+    f.svg.appendChild(vline(f,un,0,ymax,"#7a3b8a")); // LR vertical at un
+    f.svg.appendChild(lbl(f,un,ymax+0.05,"uₙ (langfristig)","#7a3b8a","middle"));
+    const PC=u=>pe-beta*(u-un)+nu;
+    // faded base
+    if(pe!==2||nu!==0)f.svg.appendChild(path(f,u=>2-beta*(u-un),xmax,"#c9c7bf",true));
+    f.svg.appendChild(path(f,PC,xmax,"#185fa5"));
+    f.svg.appendChild(dot(f,un,PC(un),"#b23636"));
+    f.svg.appendChild(lbl(f,xmax*0.9,PC(xmax*0.9)+0.3,"kurzfr. PK","#185fa5","end"));
+    svgHost.innerHTML="";svgHost.appendChild(f.svg);
+    ro.innerHTML='Bei u = uₙ (5 %) gilt π = πᵉ+ν = <b>'+(pe+nu).toFixed(1)+' %</b>. β = 0,5. Höheres πᵉ oder ν ⇒ die ganze kurzfristige Kurve wandert nach oben — langfristig bleibt u = uₙ.';
+  }
+  c.querySelector("#p-pe").addEventListener("input",e=>{pe=+e.target.value;c.querySelector("#p-pev").textContent=pe.toFixed(1).replace(".",",")+" %";draw();});
+  c.querySelector("#p-nu").addEventListener("change",e=>{nu=e.target.checked?2:0;draw();});
+  draw();
+}
+
+/* ---- ARBEITSMARKT ---- */
+function diagArbeit(host){
+  host.innerHTML='<h4>Interaktiv: Arbeitsmarkt &amp; Mindestlohn</h4><p style="font-size:13px;color:var(--ink2);margin:0 0 4px">Arbeitsnachfrage L<sub>D</sub> = MPL = 0,5·(K/L)<sup>0,5</sup>, senkrechtes Angebot L̄. Schiebe den Mindestlohn über w* — es entsteht Arbeitslosigkeit.</p>';
+  const svgHost=document.createElement("div");host.appendChild(svgHost);
+  const c=mountCtrls(host), ro=readout(host);
+  const K=10000, Lbar=10000; let wmin=0.5;
+  const wstar=0.5*Math.sqrt(K/Lbar); // =0.5
+  c.innerHTML='<label>Mindestlohn w: <input type="range" id="a-w" min="0.3" max="1.2" step="0.05" value="0.5"> <b id="a-wv">0,50</b></label>';
+  function draw(){
+    const xmax=Lbar*1.1, ymax=1.4;
+    const f=frame("L (Beschäftigung)","w (Reallohn)",xmax,ymax);
+    const LD=L=>L<=0?ymax:Math.min(ymax,0.5*Math.sqrt(K/L));
+    f.svg.appendChild(path(f,LD,xmax,"#185fa5"));
+    f.svg.appendChild(vline(f,Lbar,0,ymax,"#0f6e56")); // supply
+    f.svg.appendChild(lbl(f,Lbar,ymax+0.02,"L̄ (Angebot)","#0f6e56","middle"));
+    // employment at wmin
+    const L=Math.min(Lbar, K*Math.pow(0.5/wmin,2));
+    const binds=wmin>wstar+1e-9;
+    f.svg.appendChild(E("line",{x1:f.px(0),y1:f.py(wmin),x2:f.px(xmax),y2:f.py(wmin),stroke:"#b23636","stroke-width":2,"stroke-dasharray":"6 5",class:"dline"}));
+    f.svg.appendChild(lbl(f,xmax*0.02,wmin+0.08,"w = "+wmin.toFixed(2),"#b23636"));
+    f.svg.appendChild(dot(f,L,wmin,"#b23636"));
+    if(binds){f.svg.appendChild(E("line",{x1:f.px(L),y1:f.py(0),x2:f.px(Lbar),y2:f.py(0),stroke:"#b23636","stroke-width":5}));
+      f.svg.appendChild(lbl(f,(L+Lbar)/2,0.12,"Arbeitslosigkeit","#b23636","middle"));}
+    f.svg.appendChild(lbl(f,xmax*0.72,LD(xmax*0.72)+0.09,"L_D = MPL","#185fa5"));
+    svgHost.innerHTML="";svgHost.appendChild(f.svg);
+    ro.innerHTML='Gleichgewichtslohn w* = 0,5·√(K/L̄) = <b>'+wstar.toFixed(2)+'</b>. '
+      +(binds?'Bei w = '+wmin.toFixed(2)+' > w*: Beschäftigung L = K·(0,5/w)² = <b>'+Math.round(L)+'</b> ⇒ <b>'+Math.round(Lbar-L)+' arbeitslos</b>.'
+              :'w ≤ w* ⇒ Mindestlohn wirkungslos, <b>Vollbeschäftigung</b> (L = 10.000).');
+  }
+  c.querySelector("#a-w").addEventListener("input",e=>{wmin=+e.target.value;c.querySelector("#a-wv").textContent=wmin.toFixed(2).replace(".",",");draw();});
+  draw();
+}
+
+/* ---- GELD: Multiplikator ---- */
+function diagGeld(host){
+  host.innerHTML='<h4>Interaktiv: Geldangebotsmultiplikator</h4><p style="font-size:13px;color:var(--ink2);margin:0 0 4px">m = (cr+1)/(cr+rr). Aus der monetären Basis B entsteht die Geldmenge M = m·B. Spiel mit cr und rr.</p>';
+  const svgHost=document.createElement("div");host.appendChild(svgHost);
+  const c=mountCtrls(host), ro=readout(host);
+  let cr=0.4, rr=0.1; const B=100;
+  c.innerHTML='<label>cr (Bargeld/Einlagen): <input type="range" id="g-cr" min="0.05" max="1" step="0.05" value="0.4"> <b id="g-crv">0,40</b></label>'
+    +'<label>rr (Reserve/Einlagen): <input type="range" id="g-rr" min="0.01" max="0.5" step="0.01" value="0.1"> <b id="g-rrv">0,10</b></label>';
+  function draw(){
+    const m=(cr+1)/(cr+rr), M=m*B, mmax=6, W=560,H=180;
+    const svg=E("svg",{viewBox:"0 0 "+W+" "+H});
+    const bx=40, bw=W-80, scale=bw/(mmax*B);
+    svg.appendChild(E("text",{x:bx,y:34,"font-size":13,fill:"#63625d","font-weight":600},"Monetäre Basis B = 100"));
+    svg.appendChild(E("rect",{x:bx,y:42,width:Math.max(4,B*scale),height:30,rx:5,fill:"#b23636"}));
+    svg.appendChild(E("text",{x:bx,y:112,"font-size":13,fill:"#63625d","font-weight":600},"Geldmenge M = m·B"));
+    svg.appendChild(E("rect",{x:bx,y:120,width:Math.max(4,M*scale),height:30,rx:5,fill:"#185fa5"}));
+    svg.appendChild(E("text",{x:bx+M*scale+8,y:141,"font-size":13,fill:"#185fa5","font-weight":700},String(Math.round(M))));
+    svgHost.innerHTML="";svgHost.appendChild(svg);
+    ro.innerHTML='m = (cr+1)/(cr+rr) = ('+cr.toFixed(2)+'+1)/('+cr.toFixed(2)+'+'+rr.toFixed(2)+') = <b>'+m.toFixed(2)+'</b> ⇒ M = m·B = <b>'+Math.round(M)+'</b>. '
+      +'Mehr rr (Mindestreserve↑) oder mehr cr (Bargeldhaltung↑) ⇒ m sinkt ⇒ M sinkt.';
+  }
+  c.querySelector("#g-cr").addEventListener("input",e=>{cr=+e.target.value;c.querySelector("#g-crv").textContent=cr.toFixed(2).replace(".",",");draw();});
+  c.querySelector("#g-rr").addEventListener("input",e=>{rr=+e.target.value;c.querySelector("#g-rrv").textContent=rr.toFixed(2).replace(".",",");draw();});
+  draw();
+}
+
+const DIAGS={solow:diagSolow,offen:diagOffen,islm:diagISLM,asad:diagASAD,phillips:diagPhillips,arbeit:diagArbeit,geld:diagGeld};
+function buildDiagrams(){document.querySelectorAll(".diagram[data-diag]").forEach(d=>{const fn=DIAGS[d.dataset.diag];if(fn)fn(d);});}
+
+/* ================= Init ================= */
+buildMap();
+buildDiagrams();
+buildQuizzes();
+refreshAll();
+show("intro");
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
